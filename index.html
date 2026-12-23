@@ -248,11 +248,18 @@ h2{font-size:clamp(1.85rem,3.6vw,2.75rem);font-weight:800;line-height:1.1;letter
 }
 .subtabs[hidden]{display:none}
 .subtabs button{
-  padding:6px 14px;font-size:.84rem;border:1px solid var(--border);
-  border-radius:999px;color:var(--grey);background:#fff;transition:all .15s;
+  padding:8px 18px;font-size:.86rem;font-weight:600;
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:6px;
+  color:#e2d9dd;
+  background:#110f12;
+  transition:all .16s;
 }
 .subtabs [aria-pressed=true]{
-  background:var(--ink);color:#fff;border-color:var(--ink);
+  background:#d99bb0;
+  color:#0a0a0a;
+  border-color:#d99bb0;
+  font-weight:800;
 }
 
 /* Product Grid */
@@ -1066,6 +1073,207 @@ body.a11y-hc .topbar,body.a11y-hc .hero,body.a11y-hc .story,body.a11y-hc main#sh
   flex-wrap:nowrap !important;
 }
 
+
+/* Uniform 1:1 Product Framing & Uncropped Modal + Clean Views Bar (v37) */
+.pd-media{
+  aspect-ratio:auto !important;
+  min-height:0 !important;
+  background:#050506 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:0 !important;
+}
+.pd-media img{
+  width:100% !important;
+  height:auto !important;
+  aspect-ratio:1/1 !important;
+  object-fit:contain !important;
+  display:block !important;
+  background:#050506 !important;
+}
+.pd-views{
+  position:static !important;
+  transform:none !important;
+  margin:10px auto 12px !important;
+  width:fit-content !important;
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  gap:6px !important;
+  background:rgba(255,255,255,.07) !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  padding:5px !important;
+  border-radius:999px !important;
+}
+.card-img,.card-media,.card .media,.prod-img,.grid img{
+  aspect-ratio:1/1 !important;
+}
+.card-img img,.card-media img,.card .media img,.prod-img img{
+  width:100% !important;
+  height:100% !important;
+  aspect-ratio:1/1 !important;
+  object-fit:contain !important;
+  background:#050506 !important;
+}
+
+
+/* 2x2 Luxury Puzzle Category Hub & Dedicated Category Page (v38) */
+.cat-hub-sec{
+  max-width:980px;
+  margin:0 auto;
+  padding:18px 0 8px;
+}
+.cat-hub-head{
+  text-align:center;
+  margin:0 0 18px;
+}
+.cat-hub-title{
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  font-size:clamp(1.35rem,3.6vw,2rem);
+  font-weight:800;
+  color:#fff;
+  margin:0;
+}
+.cat-hub-title::before,.cat-hub-title::after{
+  content:"";
+  display:inline-block;
+  width:28px;
+  height:1.5px;
+  background:linear-gradient(90deg,transparent,#d99bb0,transparent);
+}
+.cat-hub-sub{
+  margin:6px 0 0;
+  font-size:.9rem;
+  color:#c8bcc2;
+}
+.cat-puzzle{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:4px;
+  background:#ffffff;
+  border-radius:14px;
+  overflow:hidden;
+  padding:0;
+  box-shadow:0 18px 46px rgba(0,0,0,.65);
+}
+.cat-tile{
+  position:relative;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  background:#050506;
+  border:0;
+  padding:0;
+  cursor:pointer;
+  display:block;
+  text-align:center;
+}
+.cat-tile img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .42s ease, filter .32s ease;
+  filter:brightness(.82);
+}
+.cat-tile::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.44) 48%, rgba(0,0,0,.58) 100%);
+  pointer-events:none;
+}
+.cat-tile:hover img,.cat-tile:active img{
+  transform:scale(1.06);
+  filter:brightness(.94);
+}
+.cat-tile-lbl{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  padding:12px;
+  pointer-events:none;
+}
+.cat-tile-name{
+  color:rgba(232,226,229,.88);
+  font-size:clamp(1.22rem,4.2vw,1.8rem);
+  font-weight:700;
+  letter-spacing:.4px;
+  text-shadow:0 2px 12px rgba(0,0,0,.78);
+}
+.cat-tile-cnt{
+  color:rgba(217,155,176,.85);
+  font-size:.76rem;
+  font-weight:600;
+  letter-spacing:.2px;
+  text-shadow:0 2px 8px rgba(0,0,0,.75);
+}
+.cat-page-bar{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  margin:0 0 10px;
+  padding:0;
+  background:transparent;
+  border:0;
+}
+.cat-back-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 16px;
+  border-radius:999px;
+  background:#0d0b0e;
+  color:#d99bb0;
+  border:1px solid rgba(217,155,176,.55);
+  font-weight:700;
+  font-size:.88rem;
+  cursor:pointer;
+  transition:.18s;
+}
+.cat-back-btn:hover{
+  background:#1c1419;
+  color:#fff;
+  border-color:#d99bb0;
+}
+.cat-page-title{
+  font-size:clamp(1.15rem,3vw,1.5rem);
+  font-weight:800;
+  color:#fff;
+  margin:0;
+}
+.cat-sub-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0 0 16px;
+}
+.cat-sub-pill{
+  padding:8px 16px;
+  border-radius:999px;
+  background:rgba(255,255,255,.06);
+  color:#e8dfe3;
+  border:1px solid rgba(255,255,255,.16);
+  font-size:.86rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:.18s;
+}
+.cat-sub-pill.active{
+  background:#d99bb0;
+  color:#0a0a0a;
+  border-color:#d99bb0;
+  font-weight:800;
+}
+.cat-hidden{display:none !important;}
+
 </style>
 </head>
 <body>
@@ -1176,6 +1384,37 @@ body.a11y-hc .topbar,body.a11y-hc .hero,body.a11y-hc .story,body.a11y-hc main#sh
 
   <div id="tabs" class="tabs" role="group" aria-label="סינון לפי קטגוריה"></div>
   <div id="subtabs" class="subtabs" role="group" aria-label="סינון פריטים" hidden></div>
+
+  
+  <section id="catHub" class="cat-hub-sec" aria-label="קטגוריות ראשיות">
+    <div class="cat-hub-head">
+      <h2 class="cat-hub-title" id="catHubTitle">הקולקציות שלנו</h2>
+      <p class="cat-hub-sub" id="catHubSub">נבחר בקפידה על ידי M&amp;N</p>
+    </div>
+    <div class="cat-puzzle">
+      <button type="button" class="cat-tile" data-hub="hats" aria-label="כובעים">
+        <img src="images/cat_tile_hats_f22f78.jpg" alt="כובעים">
+        <span class="cat-tile-lbl"><span class="cat-tile-name">כובעים</span><span class="cat-tile-cnt" data-cnt="hats"></span></span>
+      </button>
+      <button type="button" class="cat-tile" data-hub="watches" aria-label="שעונים">
+        <img src="images/cat_tile_watches_fee6d8.jpg" alt="שעונים">
+        <span class="cat-tile-lbl"><span class="cat-tile-name">שעונים</span><span class="cat-tile-cnt" data-cnt="watches"></span></span>
+      </button>
+      <button type="button" class="cat-tile" data-hub="jewelry" aria-label="תכשיטים">
+        <img src="images/cat_tile_jewelry_e9fcb7.jpg" alt="תכשיטים">
+        <span class="cat-tile-lbl"><span class="cat-tile-name">תכשיטים</span><span class="cat-tile-cnt" data-cnt="jewelry"></span></span>
+      </button>
+      <button type="button" class="cat-tile" data-hub="deals" aria-label="מבצעים">
+        <img src="images/cat_tile_deals_d1737a.jpg" alt="מבצעים">
+        <span class="cat-tile-lbl"><span class="cat-tile-name">מבצעים</span><span class="cat-tile-cnt" data-cnt="deals"></span></span>
+      </button>
+    </div>
+  </section>
+
+  <div id="catPageBar" class="cat-page-bar cat-hidden">
+    <button type="button" id="catBackBtn" class="cat-back-btn">→ חזרה לקולקציות</button>
+  </div>
+  <div id="catSubPills" class="subtabs cat-hidden" role="group" aria-label="תתי קטגוריות"></div>
 
   <div id="grid" aria-live="polite"></div>
 </main>
@@ -1870,6 +2109,7 @@ body.a11y-hc .topbar,body.a11y-hc .hero,body.a11y-hc .story,body.a11y-hc main#sh
     "sub": null,
     "jeanLen": null,
     "price": 169.9,
+    "oldPrice": 269,
     "color": "שחור מט + לבן מט",
     "color_en": "Matte Black + White",
     "badge": "סט 2 יחידות",
@@ -3796,5 +4036,219 @@ body.a11y-hc .topbar,body.a11y-hc .hero,body.a11y-hc .story,body.a11y-hc main#sh
   initCookies();
 })();
 </script>
+
+<script>
+(function(){
+  const hub = document.getElementById('catHub');
+  const bar = document.getElementById('catPageBar');
+  const titleEl = document.getElementById('catPageTitle');
+  const backBtn = document.getElementById('catBackBtn');
+  const subEl = document.getElementById('catSubPills');
+  const grid = document.getElementById('grid');
+  const tabs = document.getElementById('tabs');
+  const subtabs = document.getElementById('subtabs');
+  const shopHead = document.querySelector('#shop .shop-head');
+  if(!hub || !grid) return;
+
+  const CLOSED_HATS = new Set(['hat-na-wings','hat-reaper-crew','hat-plain-closed']);
+  const NECKLACES   = new Set(['jw-cuban-chain','jw-tennis-necklace','jw-round-chain']);
+  const BRACELETS   = new Set(['jw-cuban-bracelet','jw-tennis-bracelet','jw-snake-bracelet','jw-clover-tennis-bracelet']);
+  const SETS        = new Set(['jw-cuban-set','jw-tennis-set']);
+  const DEALS       = new Set(['hat-plain-closed','hat-asher-distressed','hat-star-trucker','jw-cuban-set','jw-tennis-set','wt-matte-duo']);
+
+  const SUBS = {
+    hats: [
+      { key:'all', he:'כל הכובעים', en:'All Hats' },
+      { key:'closed', he:'כובעים סגורים מאחורה', en:'Closed-Back Hats' }
+    ],
+    jewelry: [
+      { key:'all', he:'כל התכשיטים', en:'All Jewelry' },
+      { key:'necklaces', he:'שרשראות', en:'Necklaces' },
+      { key:'bracelets', he:'צמידים', en:'Bracelets' },
+      { key:'sets', he:'סטים', en:'Sets' }
+    ]
+  };
+  const LABELS = {
+    hats:    { he:'כובעים', en:'Hats' },
+    watches: { he:'שעונים', en:'Watches' },
+    jewelry: { he:'תכשיטים', en:'Jewelry' },
+    deals:   { he:'מבצעים וסטים', en:'Deals & Sets' }
+  };
+
+  let curHub = null;
+  let curSub = 'all';
+
+  function getCardProducts(){
+    return Array.from(grid.querySelectorAll('.card'));
+  }
+
+  function prodIdFromCard(card){
+    return card.getAttribute('data-pid') || (card.dataset && card.dataset.pid) || '';
+  }
+
+  function matchesHub(id, cat, sub, pObj){
+    if(!cat) return false;
+    if(cat === 'watches') return id.startsWith('wt-') || (pObj && pObj.cat === 'watches');
+    if(cat === 'hats'){
+      const isHat = id.startsWith('hat-') || (pObj && pObj.cat === 'hats');
+      if(!isHat) return false;
+      if(sub === 'closed') return CLOSED_HATS.has(id) || (pObj && /סגור מאחורה/.test(pObj.badge || ''));
+      return true;
+    }
+    if(cat === 'jewelry'){
+      const isJw = id.startsWith('jw-') || (pObj && pObj.cat === 'jewelry');
+      if(!isJw) return false;
+      if(sub === 'necklaces') return NECKLACES.has(id);
+      if(sub === 'bracelets') return BRACELETS.has(id);
+      if(sub === 'sets') return SETS.has(id);
+      return true;
+    }
+    if(cat === 'deals'){
+      return DEALS.has(id) || (pObj && (pObj.oldPrice || /מבצע|סט/.test(pObj.badge || '')));
+    }
+    return true;
+  }
+
+  function findProdObj(id){
+    try { return (window.PRODUCTS || []).find(x => x.id === id) || null; } catch(e){ return null; }
+  }
+
+  function updateTileCounts(){
+    const list = (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) ? PRODUCTS : [];
+    ['hats','watches','jewelry','deals'].forEach(cat => {
+      const el = hub.querySelector('[data-cnt="' + cat + '"]');
+      if(!el) return;
+      const n = list.filter(p => matchesHub(p.id, cat, 'all', p)).length;
+      if(n > 0) el.textContent = n + ' פריטים';
+    });
+  }
+
+  function ensureAllRendered(){
+    // Click the "All" tab inside existing #tabs if it isn't active so #grid holds all 20 items
+    if(tabs){
+      const allBtn = tabs.querySelector('[data-cat="all"], button:first-child');
+      if(allBtn && allBtn.getAttribute('aria-pressed') !== 'true'){
+        allBtn.click();
+      }
+    }
+  }
+
+  if(shopHead && bar && bar.nextElementSibling !== shopHead){
+    shopHead.parentNode.insertBefore(bar, shopHead);
+  }
+  const shopH2 = shopHead ? shopHead.querySelector('h2') : null;
+  const origShopTitle = shopH2 ? shopH2.textContent : 'הקולקציה';
+
+  function applyFilter(){
+    if(!curHub){
+      hub.classList.remove('cat-hidden');
+      bar.classList.add('cat-hidden');
+      subEl.classList.add('cat-hidden');
+      grid.classList.add('cat-hidden');
+      if(tabs) tabs.classList.add('cat-hidden');
+      if(subtabs) subtabs.classList.add('cat-hidden');
+      if(shopHead) shopHead.classList.add('cat-hidden');
+      if(shopH2) shopH2.textContent = origShopTitle;
+      updateTileCounts();
+      return;
+    }
+    hub.classList.add('cat-hidden');
+    bar.classList.remove('cat-hidden');
+    grid.classList.remove('cat-hidden');
+    if(tabs) tabs.classList.add('cat-hidden');
+    if(subtabs) subtabs.classList.add('cat-hidden');
+    if(shopHead) shopHead.classList.remove('cat-hidden');
+
+    ensureAllRendered();
+    const cards = getCardProducts();
+    let shown = 0;
+    cards.forEach(c => {
+      const id = prodIdFromCard(c);
+      const ok = matchesHub(id, curHub, curSub, findProdObj(id));
+      c.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+
+    const isEn = document.documentElement.lang === 'en';
+    const lbl = LABELS[curHub] ? (isEn ? LABELS[curHub].en : LABELS[curHub].he) : curHub;
+    if(shopH2) shopH2.textContent = lbl;
+    backBtn.textContent = isEn ? '← Back to Collections' : '→ חזרה לקולקציות';
+
+    const countLbl = document.getElementById('itemCount');
+    if(countLbl) countLbl.textContent = isEn ? (shown + ' items') : (shown + ' פריטים');
+
+    const subs = SUBS[curHub];
+    if(subs){
+      subEl.classList.remove('cat-hidden');
+      subEl.hidden = false;
+      subEl.innerHTML = subs.map(s =>
+        '<button type="button" aria-pressed="' + (curSub === s.key ? 'true' : 'false') + '" data-sub="' + s.key + '">' + (isEn ? s.en : s.he) + '</button>'
+      ).join('');
+      subEl.querySelectorAll('button[data-sub]').forEach(btn => {
+        btn.onclick = () => { curSub = btn.dataset.sub; applyFilter(); };
+      });
+    } else {
+      subEl.classList.add('cat-hidden');
+      subEl.hidden = true;
+      subEl.innerHTML = '';
+    }
+  }
+
+  function openHubCategory(cat, pushHash){
+    curHub = cat;
+    curSub = 'all';
+    applyFilter();
+    if(pushHash){
+      try { history.pushState({ mnHub: cat }, '', '#cat=' + cat); } catch(e){}
+    }
+    const shop = document.getElementById('shop');
+    if(shop) shop.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  function goBackToHub(pushHash){
+    curHub = null;
+    curSub = 'all';
+    applyFilter();
+    if(pushHash){
+      try { history.pushState({ mnHub: null }, '', '#shop'); } catch(e){}
+    }
+    const shop = document.getElementById('shop');
+    if(shop) shop.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  hub.querySelectorAll('.cat-tile').forEach(t => {
+    t.addEventListener('click', () => openHubCategory(t.dataset.hub, true));
+  });
+  backBtn.addEventListener('click', () => goBackToHub(true));
+
+  // Browser back button support
+  window.addEventListener('popstate', () => {
+    const m = location.hash.match(/^#cat=(hats|watches|jewelry|deals)$/);
+    curHub = m ? m[1] : null;
+    curSub = 'all';
+    applyFilter();
+  });
+
+  // Re-apply filter after sorting changes
+  const sortSel = document.getElementById('sortSel');
+  if(sortSel){
+    sortSel.addEventListener('change', () => setTimeout(applyFilter, 30));
+  }
+
+  // Hero "לקולקציה" button should show the hub cleanly
+  const heroCta = document.querySelector('.hero a[href="#shop"], .hero .btn');
+  if(heroCta){
+    heroCta.addEventListener('click', () => { curHub = null; applyFilter(); });
+  }
+
+  // Initial state
+  setTimeout(() => {
+    const m = location.hash.match(/^#cat=(hats|watches|jewelry|deals)$/);
+    if(m) curHub = m[1];
+    applyFilter();
+  }, 60);
+})();
+</script>
+
 </body>
 </html>
