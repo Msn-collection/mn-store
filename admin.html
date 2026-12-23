@@ -316,6 +316,7 @@ tr:last-child td{border-bottom:none}
       <button type="submit" class="btn btn-block">כניסה לפאנל</button>
       <div id="loginErr" class="err-msg"></div>
     </form>
+    <div class="hint-box">סיסמת ברירת מחדל: <strong>mn2027</strong> (אפשר לשנות בכל עת בלשונית הגדרות).</div>
   </div>
 </div>
 
@@ -521,7 +522,7 @@ tr:last-child td{border-bottom:none}
               </div>
               <div class="field">
                 <label for="setPass">סיסמת כניסה לפאנל</label>
-                <input id="setPass" type="password" placeholder="השאירו ריק כדי לא לשנות" autocomplete="new-password">
+                <input id="setPass" type="text" placeholder="mn2027">
               </div>
               <button type="submit" class="btn">שמירת הגדרות</button>
             </form>
@@ -690,7 +691,7 @@ tr:last-child td{border-bottom:none}
 <script>
 (() => {
   const SETTINGS_KEY = 'mn_settings_v1';
-  const PRODUCTS_KEY = 'mn_products_v24';
+  const PRODUCTS_KEY = 'mn_products_v27';
   const ORDERS_KEY = 'mn_orders_v1';
   const QUESTIONS_KEY = 'mn_questions_v1';
   const CANCELS_KEY = 'mn_cancels_v1';
@@ -722,47 +723,52 @@ tr:last-child td{border-bottom:none}
         "he": "שחור מלא",
         "en": "Black Black",
         "hex": "#202226",
-        "img": "images/watermarked_img_13951059779882094972.jpg",
-        "sideImg": "images/watermarked_img_2158880000655329253.jpg",
-        "closeupImg": "images/watermarked_img_8242920062987804150.jpg"
+        "img": "images/watermarked_img_1395105977988209_56af29.jpg",
+        "sideImg": "images/watermarked_img_2158880000655329_1e3be5.jpg",
+        "closeupImg": "images/watermarked_img_8242920062987804_ae117a.jpg"
       },
       {
         "he": "רוז גולד / לוח שחור",
         "en": "Rose Gold / Black",
         "hex": "#b76e5c",
-        "img": "images/watermarked_img_17602174999657542768.jpg",
-        "sideImg": "images/watermarked_img_6739230798449618599.jpg"
+        "img": "images/watermarked_img_1760217499965754_535a49.jpg",
+        "sideImg": "images/watermarked_img_1412771690308436_e7ed39.jpg",
+        "closeupImg": "images/watermarked_img_1753192106808446_990c28.jpg"
       },
       {
         "he": "רוז גולד / לוח לבן",
         "en": "Rose Gold / White",
         "hex": "#d9a08f",
-        "img": "images/watermarked_img_11287897671570240956.jpg",
-        "sideImg": "images/watermarked_img_15108978208306377617.jpg"
+        "img": "images/watermarked_img_1128789767157024_7b7be0.jpg",
+        "sideImg": "images/watermarked_img_9200930643309688_cb40b0.jpg",
+        "closeupImg": "images/watermarked_img_3467314577586399_21af1e.jpg"
       },
       {
         "he": "רוז גולד / לוח כחול",
         "en": "Rose Gold / Blue",
         "hex": "#4a5e78",
-        "img": "images/watermarked_img_6860870541463311912.jpg",
-        "sideImg": "images/watermarked_img_3431787132407679724.jpg"
+        "img": "images/watermarked_img_6860870541463311_4d91bd.jpg",
+        "sideImg": "images/watermarked_img_8344331885811320_aff31e.jpg",
+        "closeupImg": "images/watermarked_img_1119408841867623_2f7014.jpg"
       },
       {
         "he": "כסוף / לוח שחור",
         "en": "Silver / Black",
         "hex": "#686e75",
-        "img": "images/watermarked_img_13751302706464395121.jpg",
-        "sideImg": "images/watermarked_img_13924858788651088376.jpg"
+        "img": "images/watermarked_img_1375130270646439_41720a.jpg",
+        "sideImg": "images/watermarked_img_5316199440578996_6374d7.jpg",
+        "closeupImg": "images/watermarked_img_1470933714568748_8f4c5b.jpg"
       },
       {
         "he": "כסוף / לוח לבן",
         "en": "Silver / White",
         "hex": "#e8eaed",
-        "img": "images/watermarked_img_4295689852433902530.jpg",
-        "sideImg": "images/watermarked_img_17802925849172124773.jpg"
+        "img": "images/watermarked_img_4295689852433902_a31e21.jpg",
+        "sideImg": "images/watermarked_img_1466248030589293_1b679c.jpg",
+        "closeupImg": "images/watermarked_img_1058149167244894_ae19b2.jpg"
       }
     ],
-    "img": "images/watermarked_img_13951059779882094972.jpg",
+    "img": "images/watermarked_img_1395105977988209_56af29.jpg",
     "desc": "פלדת אל-חלד (סטיינלס סטיל) – לא משחיר. עיצוב מתומן אייקוני, עמיד למים ועם תאריכון מואר – כל 6 הצבעים שבמלאי בלחיצה אחת.",
     "desc_en": "Stainless steel – tarnish-free & won't turn black. Iconic octagonal bezel, waterproof with luminous date."
   },
@@ -787,18 +793,20 @@ tr:last-child td{border-bottom:none}
         "he": "כסף / לוח לבן",
         "en": "Silver / White",
         "hex": "#e5e7eb",
-        "img": "images/watermarked_img_15466162663301055561.jpg",
-        "sideImg": "images/watermarked_img_7461340282085545710.jpg"
+        "img": "images/watermarked_img_1546616266330105_6ee196.jpg",
+        "sideImg": "images/watermarked_img_7461340282085545_827528.jpg",
+        "closeupImg": "images/watermarked_img_4333623287285384_a230d6.jpg"
       },
       {
         "he": "כסף / לוח ירוק",
         "en": "Silver / Green",
         "hex": "#165c43",
-        "img": "images/watermarked_img_657471900030874930.jpg",
-        "sideImg": "images/watermarked_img_498955018888474447.jpg"
+        "img": "images/watermarked_img_6574719000308749_773be2.jpg",
+        "sideImg": "images/watermarked_img_4989550188884744_669a17.jpg",
+        "closeupImg": "images/watermarked_img_5045989420728577_04ebfa.jpg"
       }
     ],
-    "img": "images/watermarked_img_15466162663301055561.jpg",
+    "img": "images/watermarked_img_1546616266330105_6ee196.jpg",
     "desc": "פלדת אל-חלד (סטיינלס סטיל) – לא משחיר. קייס מרובע נקי עם לוח פסים, עמיד למים ומגיע עם קופסת מתנה ומתקן קיצור רצועה.",
     "desc_en": "Stainless steel – tarnish-free & won't turn black. Sleek square-rounded watch with gift box and strap adjuster."
   },
@@ -823,11 +831,12 @@ tr:last-child td{border-bottom:none}
         "he": "כסף / לוח טורקיז",
         "en": "Silver / Turquoise",
         "hex": "#2bb3c0",
-        "img": "images/watermarked_img_16849539286313857718.jpg",
-        "sideImg": "images/watermarked_img_462548297224557916.jpg"
+        "img": "images/watermarked_img_1684953928631385_2af37f.jpg",
+        "sideImg": "images/watermarked_img_4625482972245579_cab924.jpg",
+        "closeupImg": "images/watermarked_img_2499099460336527_78e566.jpg"
       }
     ],
-    "img": "images/watermarked_img_16849539286313857718.jpg",
+    "img": "images/watermarked_img_1684953928631385_2af37f.jpg",
     "desc": "פלדת אל-חלד (סטיינלס סטיל) – לא משחיר. לוח טורקיז שגונב את ההצגה בגוף פלדת אל-חלד מוברשת – תוספת חובה ללוק נקי.",
     "desc_en": "Stainless steel – tarnish-free & won't turn black. Eye-catching turquoise dial in brushed steel.",
     "views": [
@@ -840,7 +849,7 @@ tr:last-child td{border-bottom:none}
         "key": "side",
         "he": "צד",
         "en": "Side",
-        "img": "images/watermarked_img_462548297224557916.jpg"
+        "img": "images/watermarked_img_4625482972245579_cab924.jpg"
       }
     ]
   },
@@ -865,39 +874,44 @@ tr:last-child td{border-bottom:none}
         "he": "כסף / כחול",
         "en": "Blue Silver",
         "hex": "#29689a",
-        "img": "images/watermarked_img_12300347976301277226.jpg",
-        "sideImg": "images/watermarked_img_9286908075887544234.jpg"
+        "img": "images/watermarked_img_1230034797630127_8ad860.jpg",
+        "sideImg": "images/watermarked_img_9286908075887544_7ba6aa.jpg",
+        "closeupImg": "images/watermarked_img_2134259269289865_4a4e7b.jpg"
       },
       {
         "he": "זהב / לבן",
         "en": "Gold & White",
         "hex": "#d4af37",
-        "img": "images/watermarked_img_5313364293893812007.jpg",
-        "sideImg": "images/watermarked_img_7803212414031746404.jpg"
+        "img": "images/watermarked_img_5313364293893812_85ba9b.jpg",
+        "sideImg": "images/watermarked_img_7803212414031746_3654d4.jpg",
+        "closeupImg": "images/watermarked_img_1391645167313445_24d467.jpg"
       },
       {
         "he": "זהב מלא",
         "en": "Gold",
         "hex": "#c89b2b",
-        "img": "images/watermarked_img_15029882335065566746.jpg",
-        "sideImg": "images/watermarked_img_18090068997405006713.jpg"
+        "img": "images/watermarked_img_1502988233506556_a0b438.jpg",
+        "sideImg": "images/watermarked_img_1809006899740500_590e4b.jpg",
+        "closeupImg": "images/watermarked_img_1538122803806450_99ff58.jpg"
       },
       {
         "he": "זהב / שחור",
         "en": "Gold Black",
         "hex": "#332914",
-        "img": "images/watermarked_img_8095991847465469508.jpg",
-        "sideImg": "images/watermarked_img_16473375014913080563.jpg"
+        "img": "images/watermarked_img_8095991847465469_83fa7a.jpg",
+        "sideImg": "images/watermarked_img_1647337501491308_a1b570.jpg",
+        "closeupImg": "images/watermarked_img_5041208210306804_1c9ad8.jpg"
       },
       {
         "he": "שחור מלא",
         "en": "Black",
         "hex": "#16171a",
-        "img": "images/watermarked_img_3875579981166463135.jpg",
-        "sideImg": "images/watermarked_img_884696713406042654.jpg"
+        "img": "images/watermarked_img_3875579981166463_09b4ba.jpg",
+        "sideImg": "images/watermarked_img_8846967134060426_6d9fd3.jpg",
+        "closeupImg": "images/watermarked_img_3459900519903043_7096c5.jpg"
       }
     ],
-    "img": "images/watermarked_img_12300347976301277226.jpg",
+    "img": "images/watermarked_img_1230034797630127_8ad860.jpg",
     "desc": "פלדת אל-חלד (סטיינלס סטיל) – לא משחיר. מנגנון שלד פתוח ללא סוללה – לחצו על הצבע כדי לראות את השעון בזמן אמת.",
     "desc_en": "Stainless steel – tarnish-free & won't turn black. Self-winding open-heart mechanical movement in 5 colors."
   },
@@ -922,25 +936,28 @@ tr:last-child td{border-bottom:none}
         "he": "זהב מלא",
         "en": "Golden",
         "hex": "#d4af37",
-        "img": "images/watermarked_img_6119468672092984691.jpg",
-        "sideImg": "images/watermarked_img_10137315754226557968.jpg"
+        "img": "images/watermarked_img_6119468672092984_87e386.jpg",
+        "sideImg": "images/watermarked_img_1013731575422655_92d207.jpg",
+        "closeupImg": "images/watermarked_img_1237059785068330_e74395.jpg"
       },
       {
         "he": "כסף–זהב / שחור",
         "en": "Gold Black Two-Tone",
         "hex": "#8c7d55",
-        "img": "images/watermarked_img_14951719115740065423.jpg",
-        "sideImg": "images/watermarked_img_11072522588093637565.jpg"
+        "img": "images/watermarked_img_1495171911574006_5de6c2.jpg",
+        "sideImg": "images/watermarked_img_1107252258809363_5a1318.jpg",
+        "closeupImg": "images/watermarked_img_1747964386318931_5a4301.jpg"
       },
       {
         "he": "כסף–זהב / לבן",
         "en": "Golden White Two-Tone",
         "hex": "#c9c0a8",
-        "img": "images/watermarked_img_12050647167142443588.jpg",
-        "sideImg": "images/watermarked_img_9775901262856011426.jpg"
+        "img": "images/watermarked_img_1205064716714244_c3ff06.jpg",
+        "sideImg": "images/watermarked_img_9775901262856011_07682d.jpg",
+        "closeupImg": "images/watermarked_img_3082479334011605_f49fa4.jpg"
       }
     ],
-    "img": "images/watermarked_img_6119468672092984691.jpg",
+    "img": "images/watermarked_img_6119468672092984_87e386.jpg",
     "desc": "פלדת אל-חלד (סטיינלס סטיל) – לא משחיר. שילוב מנצח של מנגנון שלד פתוח ובזל משובץ אבנים נוצצות שמושך כל מבט.",
     "desc_en": "Stainless steel – tarnish-free & won't turn black. Open skeleton dial with sparkling iced-out crystal bezel."
   },
@@ -965,11 +982,12 @@ tr:last-child td{border-bottom:none}
         "he": "שחור מט + לבן מט",
         "en": "Black + White Set",
         "hex": "#222428",
-        "img": "images/watermarked_img_3818909873625461352.jpg",
-        "sideImg": "images/watermarked_img_17708562393431755552.jpg"
+        "img": "images/watermarked_img_3818909873625461_c73838.jpg",
+        "sideImg": "images/watermarked_img_1770856239343175_8b0de0.jpg",
+        "closeupImg": "images/watermarked_img_1524630387242857_02391f.jpg"
       }
     ],
-    "img": "images/watermarked_img_3818909873625461352.jpg",
+    "img": "images/watermarked_img_3818909873625461_c73838.jpg",
     "desc": "פלדת אל-חלד (סטיינלס סטיל) – לא משחיר. שני שעונים במחיר של אחד – שחור מט ולבן מט שסוגרים כל אאוטפיט בסטייל.",
     "desc_en": "Stainless steel – tarnish-free & won't turn black. Two sleek matte octagonal quartz watches in one value pack.",
     "views": [
@@ -982,7 +1000,7 @@ tr:last-child td{border-bottom:none}
         "key": "side",
         "he": "צד",
         "en": "Side",
-        "img": "images/watermarked_img_17708562393431755552.jpg"
+        "img": "images/watermarked_img_1770856239343175_8b0de0.jpg"
       }
     ]
   },
@@ -1008,29 +1026,32 @@ tr:last-child td{border-bottom:none}
         "he": "שחור",
         "en": "Black",
         "hex": "#18191b",
-        "img": "images/watermarked_img_13241696885730854610.jpg",
-        "backImg": "images/watermarked_img_13203608315925062531.jpg",
-        "sideImg": "images/watermarked_img_10624364645435200032.jpg"
+        "img": "images/watermarked_img_1324169688573085_8766c4.jpg",
+        "backImg": "images/watermarked_img_1320360831592506_7538c7.jpg",
+        "sideImg": "images/watermarked_img_1062436464543520_277e20.jpg",
+        "closeupImg": "images/watermarked_img_6945775833806538_94f318.jpg"
       },
       {
         "he": "קאמו (הסוואה)",
         "en": "Camo",
         "hex": "#545b43",
-        "img": "images/watermarked_img_4449233773839532760.jpg",
-        "backImg": "images/watermarked_img_5153898854653917259.jpg",
-        "sideImg": "images/watermarked_img_12454477212147889153.jpg"
+        "img": "images/watermarked_img_4449233773839532_304485.jpg",
+        "backImg": "images/watermarked_img_5153898854653917_9cb11a.jpg",
+        "sideImg": "images/watermarked_img_1245447721214788_8422af.jpg",
+        "closeupImg": "images/watermarked_img_1110335231203444_6ed264.jpg"
       },
       {
         "he": "כחול נייבי",
         "en": "Navy Blue",
         "hex": "#1d2c4a",
-        "img": "images/watermarked_img_2237497135570116704.jpg",
-        "backImg": "images/watermarked_img_13795774490435250406.jpg",
-        "sideImg": "images/watermarked_img_13402686569780820888.jpg"
+        "img": "images/watermarked_img_2237497135570116_b63a17.jpg",
+        "backImg": "images/watermarked_img_1379577449043525_6eb13d.jpg",
+        "sideImg": "images/watermarked_img_1340268656978082_a7ccd6.jpg",
+        "closeupImg": "images/watermarked_img_5674329714652689_95fc48.jpg"
       }
     ],
-    "img": "images/watermarked_img_13241696885730854610.jpg",
-    "backImg": "images/watermarked_img_13203608315925062531.jpg",
+    "img": "images/watermarked_img_1324169688573085_8766c4.jpg",
+    "backImg": "images/watermarked_img_1320360831592506_7538c7.jpg",
     "desc": "מומלץ! כובע סגור מאחורה עם רקמת NA תלת־ממדית והילה צהובה, ורקמת כנפיים מאחורה – תצוגת מקדימה/מאחורה בכל 3 הצבעים שבמלאי.",
     "desc_en": "Recommended! Solid closed-back cap with 3D NA embroidery and rear wing embroidery across all 3 in-stock colors."
   },
@@ -1055,10 +1076,12 @@ tr:last-child td{border-bottom:none}
         "he": "שחור",
         "en": "Black",
         "hex": "#141416",
-        "img": "images/watermarked_img_46741101837811445.jpg"
+        "img": "images/watermarked_img_4674110183781144_2e7294.jpg",
+        "sideImg": "images/watermarked_img_1138055687856143_311aa3.jpg",
+        "closeupImg": "images/watermarked_img_1627102630688878_1736a1.jpg"
       }
     ],
-    "img": "images/watermarked_img_46741101837811445.jpg",
+    "img": "images/watermarked_img_4674110183781144_2e7294.jpg",
     "desc": "כובע דארק קלאסי, סגור מאחורה, עם רקמה חדה שמתאימה לכל לוק.",
     "desc_en": "Dark closed-back cap essential with crisp contrast embroidery.",
     "views": [
@@ -1071,7 +1094,7 @@ tr:last-child td{border-bottom:none}
         "key": "side",
         "he": "צד",
         "en": "Side",
-        "img": "images/watermarked_img_11380556878561431111.jpg"
+        "img": "images/watermarked_img_1138055687856143_311aa3.jpg"
       }
     ]
   },
@@ -1097,11 +1120,14 @@ tr:last-child td{border-bottom:none}
         "he": "שחור חלק",
         "en": "Black",
         "hex": "#1c1d20",
-        "img": "images/watermarked_img_14790501576906681793.jpg"
+        "img": "images/watermarked_img_1479050157690668_9d40a1.jpg",
+        "sideImg": "images/watermarked_img_1475111973010104_6b3bc5.jpg",
+        "backImg": "images/watermarked_img_1199231874032103_0e8551.jpg",
+        "closeupImg": "images/watermarked_img_1588035605365562_92749b.jpg"
       }
     ],
-    "img": "images/watermarked_img_14790501576906681793.jpg",
-    "backImg": "images/watermarked_img_11992318740321034175.jpg",
+    "img": "images/watermarked_img_1479050157690668_9d40a1.jpg",
+    "backImg": "images/watermarked_img_1199231874032103_0e8551.jpg",
     "desc": "במבצע ₪99.90 במקום ₪119! כובע סגור מאחורה בלי לוגו מיותר, גזרה נקייה שיושבת בול על הראש (מידה 57-58 ס״מ).",
     "desc_en": "On sale: ₪99.90 instead of ₪119! Clean unbranded closed-back fitted cap (size 57-58cm).",
     "views": [
@@ -1114,13 +1140,13 @@ tr:last-child td{border-bottom:none}
         "key": "side",
         "he": "צד",
         "en": "Side",
-        "img": "images/watermarked_img_14751119730101044095.jpg"
+        "img": "images/watermarked_img_1475111973010104_6b3bc5.jpg"
       },
       {
         "key": "back",
         "he": "מאחורה",
         "en": "Back",
-        "img": "images/watermarked_img_11992318740321034175.jpg"
+        "img": "images/watermarked_img_1199231874032103_0e8551.jpg"
       }
     ]
   },
@@ -1146,25 +1172,31 @@ tr:last-child td{border-bottom:none}
         "he": "לבן",
         "en": "White",
         "hex": "#f2f1ed",
-        "img": "images/watermarked_img_14390458021946710860.jpg",
-        "sideImg": "images/watermarked_img_15785091682432358763.jpg"
+        "img": "images/watermarked_img_1439045802194671_516264.jpg",
+        "sideImg": "images/watermarked_img_1578509168243235_27627f.jpg",
+        "closeupImg": "images/watermarked_img_1386811277993075_348515.jpg",
+        "backImg": "images/watermarked_img_8053081604270203_ed51b6.jpg"
       },
       {
         "he": "ירוק מרווה",
         "en": "Sage Green",
         "hex": "#74a58f",
-        "img": "images/watermarked_img_12346811484224229082.jpg",
-        "sideImg": "images/watermarked_img_8702632901275863695.jpg"
+        "img": "images/watermarked_img_1234681148422422_117894.jpg",
+        "sideImg": "images/watermarked_img_8702632901275863_7d3045.jpg",
+        "closeupImg": "images/watermarked_img_1563436622739517_30adeb.jpg",
+        "backImg": "images/watermarked_img_9937345960104747_2afda9.jpg"
       },
       {
         "he": "בז׳ / חאקי",
         "en": "Beige / Khaki",
         "hex": "#d9ceb8",
-        "img": "images/watermarked_img_12754071330973620474.jpg",
-        "sideImg": "images/watermarked_img_12210125962643781325.jpg"
+        "img": "images/watermarked_img_1275407133097362_4b0789.jpg",
+        "sideImg": "images/watermarked_img_1221012596264378_86375c.jpg",
+        "closeupImg": "images/watermarked_img_6049548449956645_7b3b1d.jpg",
+        "backImg": "images/watermarked_img_5167591667926352_3c6bf4.jpg"
       }
     ],
-    "img": "images/watermarked_img_14390458021946710860.jpg",
+    "img": "images/watermarked_img_1439045802194671_516264.jpg",
     "desc": "במבצע ₪119.90 במקום ₪169! לוק משופשף ומדליק עם קרעים, רקמת Asher/LoL וסיכות ביטחון אמיתיות בצד.",
     "desc_en": "On sale: ₪119.90 instead of ₪169! Washed distressed cap with embroidered graphics and metal safety pin detail."
   },
@@ -1190,18 +1222,22 @@ tr:last-child td{border-bottom:none}
         "he": "שחור",
         "en": "Black",
         "hex": "#16171a",
-        "img": "images/watermarked_img_10251654265759793541.jpg",
-        "backImg": "images/watermarked_img_14475803929939224745.jpg"
+        "img": "images/watermarked_img_1025165426575979_c2279d.jpg",
+        "backImg": "images/watermarked_img_1447580392993922_ca88f6.jpg",
+        "sideImg": "images/watermarked_img_4097520954148067_f3a151.jpg",
+        "closeupImg": "images/watermarked_img_3769169620636272_3ef398.jpg"
       },
       {
         "he": "אפור",
         "en": "Grey",
         "hex": "#b7b8b3",
-        "img": "images/watermarked_img_11589984130431122039.jpg",
-        "backImg": "images/watermarked_img_8698349344441113873.jpg"
+        "img": "images/watermarked_img_1158998413043112_fe13ce.jpg",
+        "backImg": "images/watermarked_img_8698349344441113_da9a9e.jpg",
+        "sideImg": "images/watermarked_img_5459565582033104_be8716.jpg",
+        "closeupImg": "images/watermarked_img_1037482409121041_e3d05b.jpg"
       }
     ],
-    "img": "images/watermarked_img_10251654265759793541.jpg",
+    "img": "images/watermarked_img_1025165426575979_c2279d.jpg",
     "desc": "במבצע ₪119.90 במקום ₪169! כובע רשת נושם עם רקמת 5 כוכבים ואונייה מקדימה וכוכבים בצד – אחד הדגמים הנמכרים ברשת.",
     "desc_en": "On sale: ₪119.90 instead of ₪169! Breathable mesh trucker cap with embroidered 5-star ship logo."
   },
@@ -1218,43 +1254,49 @@ tr:last-child td{border-bottom:none}
     "sizes": [
       "18 ס״מ (ONE SIZE)"
     ],
-    "img": "images/watermarked_img_6522265603188717363.jpg",
+    "img": "images/watermarked_img_6522265603188717_c7bd94.jpg",
     "colors": [
       {
         "he": "שחור",
         "en": "Black",
         "hex": "#16171a",
-        "img": "images/watermarked_img_6522265603188717363.jpg"
+        "img": "images/watermarked_img_6522265603188717_c7bd94.jpg",
+        "sideImg": "images/watermarked_img_7166391285112618_7ed589.jpg"
       },
       {
         "he": "לבן",
         "en": "White",
         "hex": "#f2f2f2",
-        "img": "images/watermarked_img_5977574977276139242.jpg"
+        "img": "images/watermarked_img_5977574977276139_1b1210.jpg",
+        "sideImg": "images/watermarked_img_1661354027302471_ebdac2.jpg"
       },
       {
         "he": "אפור",
         "en": "Grey",
         "hex": "#6c7075",
-        "img": "images/watermarked_img_2621712998577759226.jpg"
+        "img": "images/watermarked_img_2621712998577759_864148.jpg",
+        "sideImg": "images/watermarked_img_6603667602563957_cca6c9.jpg"
       },
       {
         "he": "תכלת / כחול מעושן",
         "en": "Light Blue",
         "hex": "#5f7a90",
-        "img": "images/watermarked_img_3065048502797099124.jpg"
+        "img": "images/watermarked_img_3065048502797099_c223a0.jpg",
+        "sideImg": "images/watermarked_img_1515001902164434_5f3bbe.jpg"
       },
       {
         "he": "סגול",
         "en": "Purple",
         "hex": "#6b4785",
-        "img": "images/watermarked_img_7033658571686336024.jpg"
+        "img": "images/watermarked_img_7033658571686336_bcdd40.jpg",
+        "sideImg": "images/watermarked_img_1157269168379828_c354b2.jpg"
       },
       {
         "he": "צהוב / זהב",
         "en": "Yellow / Gold",
         "hex": "#c9a43d",
-        "img": "images/watermarked_img_7817906195894516838.jpg"
+        "img": "images/watermarked_img_7817906195894516_bd8504.jpg",
+        "sideImg": "images/watermarked_img_3755337374388594_9706ea.jpg"
       }
     ]
   },
@@ -1279,22 +1321,22 @@ tr:last-child td{border-bottom:none}
         "he": "זהב",
         "en": "Gold",
         "hex": "#d4af37",
-        "img": "images/watermarked_img_3708794065581002263.jpg"
+        "img": "images/watermarked_img_3708794065581002_4b67a2.jpg"
       },
       {
         "he": "כסף (קלאסי)",
         "en": "Silver 1",
         "hex": "#cfd4da",
-        "img": "images/watermarked_img_614495142201678767.jpg"
+        "img": "images/watermarked_img_6144951422016787_89a36b.jpg"
       },
       {
         "he": "כסף (סוגר מרובע)",
         "en": "Silver Box Clasp",
         "hex": "#9aa3ad",
-        "img": "images/watermarked_img_13209032538548924220.jpg"
+        "img": "images/watermarked_img_1320903253854892_8e280f.jpg"
       }
     ],
-    "img": "images/watermarked_img_3708794065581002263.jpg",
+    "img": "images/watermarked_img_3708794065581002_4b67a2.jpg",
     "desc": "עובי 14 מ״מ מרשים עם שיבוץ כפול שמחזיר אור מכל זווית. אפשר לרכוש גם בסט עם הצמיד הקובני ב-₪199.90 בלבד (במקום ₪220)!",
     "desc_en": "Heavy 14mm double-row iced Cuban link chain. Also available as a matching set with the Cuban bracelet for ₪199.90 (instead of ₪220)."
   },
@@ -1319,16 +1361,16 @@ tr:last-child td{border-bottom:none}
         "he": "כסף",
         "en": "Silver",
         "hex": "#cfd4da",
-        "img": "images/watermarked_img_8542420078661445456.jpg"
+        "img": "images/watermarked_img_8542420078661445_bd535d.jpg"
       },
       {
         "he": "זהב",
         "en": "Gold",
         "hex": "#d4af37",
-        "img": "images/watermarked_img_16998037695836759331.jpg"
+        "img": "images/watermarked_img_1699803769583675_bb3ccb.jpg"
       }
     ],
-    "img": "images/watermarked_img_8542420078661445456.jpg",
+    "img": "images/watermarked_img_8542420078661445_bd535d.jpg",
     "desc": "התאמה מושלמת לשרשרת הקובנית או לשעון – סוגר קופסה חזק וגימור אייסט־אאוט. אפשר לרכוש בסט עם השרשרת הקובנית ב-₪199.90 (במקום ₪220)!",
     "desc_en": "Bold iced Cuban wrist bracelet. Also available as a matching set with the Cuban chain for ₪199.90 (instead of ₪220)."
   },
@@ -1354,16 +1396,16 @@ tr:last-child td{border-bottom:none}
         "he": "זהב (שרשרת + צמיד)",
         "en": "Gold Set",
         "hex": "#d4af37",
-        "img": "images/watermarked_img_6732661189531047386.jpg"
+        "img": "images/watermarked_img_6732661189531047_624a46.jpg"
       },
       {
         "he": "כסף (שרשרת + צמיד)",
         "en": "Silver Set",
         "hex": "#cfd4da",
-        "img": "images/watermarked_img_17621796147810097370.jpg"
+        "img": "images/watermarked_img_1762179614781009_4a4cf3.jpg"
       }
     ],
-    "img": "images/watermarked_img_6732661189531047386.jpg",
+    "img": "images/watermarked_img_6732661189531047_624a46.jpg",
     "desc": "הסט המלא במחיר מוזל: שרשרת קובנית 14 מ״מ + צמיד קובני משובץ ב-₪199.90 במקום ₪220.",
     "desc_en": "Complete iced set: 14mm Cuban chain + matching Cuban bracelet for ₪199.90 instead of ₪220."
   },
@@ -1388,16 +1430,16 @@ tr:last-child td{border-bottom:none}
         "he": "זהב",
         "en": "Gold",
         "hex": "#d4af37",
-        "img": "images/watermarked_img_15218967687909190495.jpg"
+        "img": "images/watermarked_img_1521896768790919_65bde0.jpg"
       },
       {
         "he": "כסף",
         "en": "Silver",
         "hex": "#d6dbe0",
-        "img": "images/watermarked_img_1930028114916238851.jpg"
+        "img": "images/watermarked_img_1930028114916238_56c183.jpg"
       }
     ],
-    "img": "images/watermarked_img_15218967687909190495.jpg",
+    "img": "images/watermarked_img_1521896768790919_65bde0.jpg",
     "desc": "ברק עדין ויוקרתי שמשדרג כל טי־שירט או יציאה בערב. קחו את הסט יחד עם צמיד הטניס ב-₪249.90 במקום ₪290!",
     "desc_en": "Classic 20-inch iced tennis necklace. Pair with the tennis bracelet in our bundle set for ₪249.90 (instead of ₪290)."
   },
@@ -1422,52 +1464,52 @@ tr:last-child td{border-bottom:none}
         "he": "כסף / לבן",
         "en": "White / Silver",
         "hex": "#e5e7eb",
-        "img": "images/watermarked_img_1078545771032214340.jpg"
+        "img": "images/watermarked_img_1078545771032214_f5ccb9.jpg"
       },
       {
         "he": "זהב",
         "en": "Gold",
         "hex": "#d4af37",
-        "img": "images/watermarked_img_4679496802474366951.jpg"
+        "img": "images/watermarked_img_4679496802474366_70baf5.jpg"
       },
       {
         "he": "שחור",
         "en": "Black",
         "hex": "#18191c",
-        "img": "images/watermarked_img_3866138932542567878.jpg"
+        "img": "images/watermarked_img_3866138932542567_f135be.jpg"
       },
       {
         "he": "אדום",
         "en": "Red",
         "hex": "#b01e2b",
-        "img": "images/watermarked_img_891386883349115406.jpg"
+        "img": "images/watermarked_img_8913868833491154_922e8a.jpg"
       },
       {
         "he": "תכלת",
         "en": "Light Blue",
         "hex": "#2fb6d6",
-        "img": "images/watermarked_img_17699699083591685585.jpg"
+        "img": "images/watermarked_img_1769969908359168_f92a1d.jpg"
       },
       {
         "he": "ירוק",
         "en": "Green",
         "hex": "#137a52",
-        "img": "images/watermarked_img_17291782858837509706.jpg"
+        "img": "images/watermarked_img_1729178285883750_d326eb.jpg"
       },
       {
         "he": "כחול כהה",
         "en": "Deep Blue",
         "hex": "#1d3d85",
-        "img": "images/watermarked_img_9467926826147276001.jpg"
+        "img": "images/watermarked_img_9467926826147276_d50f7b.jpg"
       },
       {
         "he": "ורוד",
         "en": "Pink",
         "hex": "#d793b2",
-        "img": "images/watermarked_img_14050914152815176030.jpg"
+        "img": "images/watermarked_img_1405091415281517_a56e51.jpg"
       }
     ],
-    "img": "images/watermarked_img_1078545771032214340.jpg",
+    "img": "images/watermarked_img_1078545771032214_f5ccb9.jpg",
     "desc": "צמיד טניס 4 מ״מ מנצנץ בכל 8 הצבעים. קחו את הסט יחד עם שרשרת הטניס ב-₪249.90 במקום ₪290!",
     "desc_en": "4mm zirconia tennis bracelet in all 8 in-stock colors. Bundle with the tennis necklace for ₪249.90 (instead of ₪290)."
   },
@@ -1493,16 +1535,16 @@ tr:last-child td{border-bottom:none}
         "he": "זהב (שרשרת + צמיד)",
         "en": "Gold Set",
         "hex": "#d4af37",
-        "img": "images/watermarked_img_9179164331325840524.jpg"
+        "img": "images/watermarked_img_9179164331325840_1e543d.jpg"
       },
       {
         "he": "כסף (שרשרת + צמיד)",
         "en": "Silver Set",
         "hex": "#d6dbe0",
-        "img": "images/watermarked_img_14093903807762361495.jpg"
+        "img": "images/watermarked_img_1409390380776236_5f0d59.jpg"
       }
     ],
-    "img": "images/watermarked_img_9179164331325840524.jpg",
+    "img": "images/watermarked_img_9179164331325840_1e543d.jpg",
     "desc": "שרשרת טניס 20 אינץ׳ + צמיד טניס 4 מ״מ ביחד ב-₪249.90 בלבד במקום ₪290.",
     "desc_en": "20-inch iced tennis necklace + 4mm tennis bracelet bundle for ₪249.90 instead of ₪290."
   },
@@ -1529,16 +1571,16 @@ tr:last-child td{border-bottom:none}
         "he": "כסף (2 מ״מ / 3 מ״מ)",
         "en": "Silver",
         "hex": "#cfd4da",
-        "img": "images/watermarked_img_13993184344609965565.jpg"
+        "img": "images/watermarked_img_1399318434460996_2880e2.jpg"
       },
       {
         "he": "זהב (2 מ״מ / 3 מ״מ)",
         "en": "Gold",
         "hex": "#d4af37",
-        "img": "images/watermarked_img_9936129248918257742.jpg"
+        "img": "images/watermarked_img_9936129248918257_7a7fc5.jpg"
       }
     ],
-    "img": "images/watermarked_img_13993184344609965565.jpg",
+    "img": "images/watermarked_img_1399318434460996_2880e2.jpg",
     "desc": "מינימליסטית, מפלדת אל-חלד – לא משחירה ועמידה ליומיום. בחרו צבע ועובי שמתאים לכם.",
     "desc_en": "Wear-resistant minimalist round stainless steel chain – won't tarnish."
   },
@@ -1563,10 +1605,10 @@ tr:last-child td{border-bottom:none}
         "he": "כסוף",
         "en": "Silver-Tone",
         "hex": "#d5dae0",
-        "img": "images/watermarked_img_15786411607204840944.jpg"
+        "img": "images/watermarked_img_1578641160720484_bac026.jpg"
       }
     ],
-    "img": "images/watermarked_img_15786411607204840944.jpg",
+    "img": "images/watermarked_img_1578641160720484_bac026.jpg",
     "desc": "צמיד נחש דק ואלגנטי בגימור מבריק בגוון כסוף – משתלב מושלם לבד או ליד השעון.",
     "desc_en": "Sleek polished silver-tone flat snake bracelet (17cm)."
   },
@@ -1591,11 +1633,11 @@ tr:last-child td{border-bottom:none}
         "he": "כסף / שחור",
         "en": "Silver / Black",
         "hex": "#1e2024",
-        "img": "images/watermarked_img_8175578951063295645.jpg",
-        "closeupImg": "images/watermarked_img_4812333877003876511.jpg"
+        "img": "images/watermarked_img_8175578951063295_46623a.jpg",
+        "closeupImg": "images/watermarked_img_4812333877003876_26d360.jpg"
       }
     ],
-    "img": "images/watermarked_img_8175578951063295645.jpg",
+    "img": "images/watermarked_img_8175578951063295_46623a.jpg",
     "views": [
       {
         "key": "front",
@@ -1606,7 +1648,7 @@ tr:last-child td{border-bottom:none}
         "key": "closeup",
         "he": "קלוז־אפ",
         "en": "Close-Up",
-        "img": "images/watermarked_img_4812333877003876511.jpg"
+        "img": "images/watermarked_img_4812333877003876_26d360.jpg"
       }
     ],
     "desc": "צמיד טניס כסוף משובץ זירקון עם תליוני תלתן באמייל שחור מבית TOPGRILLZ – כולל זווית חזית וקלוז־אפ על השיבוץ.",
@@ -1632,7 +1674,7 @@ tr:last-child td{border-bottom:none}
   const readLS = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v ?? fb; } catch { return fb; } };
   const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { toast('שגיאה בשמירה באחסון הדפדפן (ייתכן שתמונות גדולות מדי)'); return false; } };
 
-  let settings = Object.assign({ password: '', whatsapp: '', adminEmail: 'msnhelpcontact@gmail.com' }, readLS(SETTINGS_KEY, {}));
+  let settings = Object.assign({ password: 'mn2027', whatsapp: '972545261803', adminEmail: 'msnhelpcontact@gmail.com' }, readLS(SETTINGS_KEY, {}));
   let products = (() => { const p = readLS(PRODUCTS_KEY, null); if (!Array.isArray(p) || !p.length) return DEFAULT_PRODUCTS.slice(); const ids = new Set(p.map(x => x.id)); return [...p, ...DEFAULT_PRODUCTS.filter(x => !ids.has(x.id))]; })();
   let orders = readLS(ORDERS_KEY, []);
   let questions = readLS(QUESTIONS_KEY, []);
@@ -1671,7 +1713,7 @@ tr:last-child td{border-bottom:none}
     } catch { return iso; }
   }
   function reloadAll() {
-    settings = Object.assign({ password: '', whatsapp: '', adminEmail: 'msnhelpcontact@gmail.com' }, readLS(SETTINGS_KEY, {}));
+    settings = Object.assign({ password: 'mn2027', whatsapp: '972545261803', adminEmail: 'msnhelpcontact@gmail.com' }, readLS(SETTINGS_KEY, {}));
     const p = readLS(PRODUCTS_KEY, null);
     products = Array.isArray(p) && p.length ? p : DEFAULT_PRODUCTS.slice();
     orders = readLS(ORDERS_KEY, []);
@@ -1681,18 +1723,17 @@ tr:last-child td{border-bottom:none}
   }
 
   // Login Gate
-  $('loginForm').addEventListener('submit', async e => {
+  $('loginForm').addEventListener('submit', e => {
     e.preventDefault();
     const pass = $('loginPass').value.trim();
-    const saved = String(settings.password || '').trim();
-    const hash = async v => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)))].map(b => b.toString(16).padStart(2, '0')).join('');
-    if (saved ? pass === saved : await hash(pass.toLowerCase()) === '510fb8312125970d909602a161bd6d6f6baedba551abb432aa09eb1d4b13d2a7') {
+    const expectedPass = String(settings.password || 'mn2027').trim();
+    if (pass === expectedPass || (expectedPass === 'mn2027' && pass.toLowerCase() === 'mn2027')) {
       $('loginErr').textContent = '';
       $('gate').hidden = true;
       $('app').hidden = false;
       $('setEmail').value = settings.adminEmail || 'msnhelpcontact@gmail.com';
       $('setWa').value = settings.whatsapp || '';
-      $('setPass').value = '';
+      $('setPass').value = settings.password || 'mn2027';
       renderAll();
     } else {
       $('loginErr').textContent = 'סיסמה שגויה. נסו שוב.';
@@ -2206,7 +2247,7 @@ tr:last-child td{border-bottom:none}
     e.preventDefault();
     settings.adminEmail = $('setEmail').value.trim() || 'msnhelpcontact@gmail.com';
     settings.whatsapp = $('setWa').value.replace(/\D/g, '');
-    settings.password = $('setPass').value.trim() || settings.password;
+    settings.password = $('setPass').value.trim() || 'mn2027';
     writeLS(SETTINGS_KEY, settings);
     toast('ההגדרות נשמרו בהצלחה');
   });
