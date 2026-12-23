@@ -824,6 +824,227 @@ header .cart-btn .cart-count{
   z-index:999 !important;
 }
 
+
+/* Glossy Black Luxury Theme Override (v28) */
+:root{
+  --paper:#070709;
+  --surface:#101014;
+  --mist:rgba(255,255,255,.11);
+  --border:rgba(255,255,255,.16);
+  --ink:#f5f3f4;
+  --grey:#b8aeb2;
+  --ox:#d99bb0;
+}
+html,body{
+  background:
+    radial-gradient(1200px 620px at 50% -8%, rgba(255,255,255,.08), transparent 60%),
+    radial-gradient(900px 520px at 85% 22%, rgba(217,155,176,.09), transparent 55%),
+    linear-gradient(180deg, #0b0b0e 0%, #050507 45%, #09090c 100%) !important;
+  color:#f5f3f4 !important;
+}
+.topbar{
+  background:#000 !important;
+  color:#d99bb0 !important;
+  border-bottom:1px solid rgba(255,255,255,.08) !important;
+}
+.trust-strip{
+  background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015)) !important;
+  border-top:1px solid rgba(255,255,255,.09) !important;
+  border-bottom:1px solid rgba(255,255,255,.09) !important;
+  color:#f5f3f4 !important;
+}
+.trust-item strong{color:#fff !important;}
+.trust-item span{color:#b8aeb2 !important;}
+.trust-icon{
+  background:rgba(217,155,176,.12) !important;
+  border:1px solid rgba(217,155,176,.28) !important;
+  color:#d99bb0 !important;
+}
+main#shop{
+  background:
+    radial-gradient(900px 420px at 20% 0%, rgba(255,255,255,.055), transparent 65%),
+    radial-gradient(800px 460px at 85% 15%, rgba(217,155,176,.07), transparent 60%) !important;
+  color:#f5f3f4 !important;
+}
+.shop-head h2,.faq-head h2{color:#fff !important;}
+.count-lbl,.faq-head p{color:#b8aeb2 !important;}
+.sort-select{
+  background:#121216 !important;
+  color:#fff !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+}
+.tabs{border-bottom:1px solid rgba(255,255,255,.12) !important;}
+.tab,.tabs button{color:#b8aeb2 !important;}
+.tab.active,.tabs button.active,.tabs button[aria-pressed="true"]{
+  color:#fff !important;
+  border-bottom-color:#d99bb0 !important;
+}
+.card{
+  background:linear-gradient(160deg, rgba(255,255,255,.055) 0%, rgba(16,16,20,.92) 55%, rgba(8,8,10,.98) 100%) !important;
+  border:1px solid rgba(255,255,255,.10) !important;
+  border-radius:14px !important;
+  padding:10px !important;
+  box-shadow:0 10px 28px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.09) !important;
+  transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease !important;
+}
+.card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(217,155,176,.45) !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.62), 0 0 0 1px rgba(217,155,176,.18), inset 0 1px 0 rgba(255,255,255,.14) !important;
+}
+.card-img,.card-media{border-radius:10px !important;overflow:hidden !important;background:#050506 !important;}
+.card-title,.card-name,.card h3{color:#fff !important;}
+.card-price{color:#f5e6ec !important;}
+.card-old-price,.pd-old-price{color:#8f8589 !important;}
+.card-cat,.card-sub,.card-meta{color:#b8aeb2 !important;}
+.card-badge,.pd-badge{
+  background:rgba(217,155,176,.16) !important;
+  color:#f2c9d7 !important;
+  border:1px solid rgba(217,155,176,.35) !important;
+}
+.faq-sec{
+  background:linear-gradient(180deg, rgba(255,255,255,.025), rgba(0,0,0,.2)) !important;
+  border-top:1px solid rgba(255,255,255,.08) !important;
+}
+.faq-item{
+  background:linear-gradient(160deg, rgba(255,255,255,.045), rgba(14,14,18,.95)) !important;
+  border:1px solid rgba(255,255,255,.10) !important;
+  color:#f5f3f4 !important;
+}
+.faq-q,.faq-item summary{color:#fff !important;}
+.faq-a,.faq-item p{color:#c9bfc3 !important;}
+footer{
+  background:#040405 !important;
+  border-top:1px solid rgba(255,255,255,.10) !important;
+  color:#e8e2e5 !important;
+}
+dialog{
+  background:linear-gradient(170deg, #16161a 0%, #0b0b0e 100%) !important;
+  color:#f5f3f4 !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  box-shadow:0 24px 60px rgba(0,0,0,.78) !important;
+}
+.dlg-head{border-bottom:1px solid rgba(255,255,255,.10) !important;}
+.pd-title,.pd-price,.dlg-head h2,.dlg-head h3{color:#fff !important;}
+.pd-desc,.pd-color,.pd-vat,.pd-meta-note{color:#c5bcc0 !important;}
+.pd-media{background:#050506 !important;}
+.x-btn,.close-btn{
+  background:rgba(255,255,255,.10) !important;
+  color:#fff !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+}
+.size-btn,.sizes button,.pd-colors button,.a11y-opt{
+  background:#15151a !important;
+  color:#f5f3f4 !important;
+  border-color:rgba(255,255,255,.18) !important;
+}
+.size-btn.active,.sizes button.active,.a11y-opt[aria-pressed="true"]{
+  background:#d99bb0 !important;
+  color:#0a0a0a !important;
+  border-color:#d99bb0 !important;
+}
+.btn,.btn-dark,.pd-add-btn{
+  background:#d99bb0 !important;
+  color:#0a0a0a !important;
+  font-weight:700 !important;
+}
+.btn-light{background:#fff !important;color:#0a0a0a !important;}
+.btn-ghost-light,.btn-outline{
+  color:#fff !important;
+  border-color:rgba(255,255,255,.32) !important;
+  background:rgba(255,255,255,.06) !important;
+}
+input,textarea,select{
+  background:#141418 !important;
+  color:#fff !important;
+  border-color:rgba(255,255,255,.18) !important;
+}
+.bot-panel{
+  background:#0e0e12 !important;
+  color:#f5f3f4 !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+}
+.cookie-bar{
+  background:rgba(12,12,16,.96) !important;
+  color:#f5f3f4 !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+}
+.sg-box,.ok-box{
+  background:rgba(255,255,255,.05) !important;
+  color:#f5f3f4 !important;
+  border-color:rgba(255,255,255,.14) !important;
+}
+.pay-chip{
+  background:rgba(255,255,255,.07) !important;
+  color:#e8e2e5 !important;
+  border-color:rgba(255,255,255,.14) !important;
+}
+/* Keep glossy black theme intact even in high-contrast */
+body.a11y-hc .topbar,body.a11y-hc .hero,body.a11y-hc .story,body.a11y-hc main#shop{background:#000 !important;color:#fff !important;}
+
+
+/* Pink Accessibility & Support Icons (v29) */
+.a11y-fab,.bot-fab{
+  background:#0c0c10 !important;
+  color:#d99bb0 !important;
+  border-color:rgba(217,155,176,.55) !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.55), 0 0 12px rgba(217,155,176,.18) !important;
+}
+.a11y-fab svg,.bot-fab svg{
+  color:#d99bb0 !important;
+  stroke:#d99bb0 !important;
+}
+.a11y-fab:hover,.bot-fab:hover{
+  background:#191216 !important;
+  border-color:#d99bb0 !important;
+}
+
+
+/* Studio Spotlight Trust Strip & Pink Cookie Accept Button (v30) */
+.trust-strip{
+  background:
+    radial-gradient(520px 210px at 50% -25%, rgba(255,255,255,.16), transparent 72%),
+    radial-gradient(420px 180px at 18% 0%, rgba(255,255,255,.07), transparent 70%),
+    radial-gradient(420px 180px at 82% 0%, rgba(255,255,255,.07), transparent 70%),
+    linear-gradient(180deg, #101012 0%, #030304 58%, #0a0a0c 100%) !important;
+  border-top:1px solid rgba(255,255,255,.10) !important;
+  border-bottom:1px solid rgba(255,255,255,.10) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), inset 0 -12px 24px rgba(0,0,0,.6) !important;
+}
+.trust-item{
+  background:transparent !important;
+}
+.cookie-bar .ck-btn{
+  background:#0c0c10 !important;
+  color:#d99bb0 !important;
+  border:1px solid rgba(217,155,176,.55) !important;
+  box-shadow:0 4px 14px rgba(0,0,0,.45), 0 0 10px rgba(217,155,176,.16) !important;
+  font-weight:700 !important;
+}
+.cookie-bar .ck-btn:hover{
+  background:#191216 !important;
+  border-color:#d99bb0 !important;
+}
+.cookie-bar .ck-btn.ghost{
+  background:rgba(255,255,255,.06) !important;
+  color:#f5f3f4 !important;
+  border:1px solid rgba(255,255,255,.22) !important;
+  box-shadow:none !important;
+  font-weight:500 !important;
+}
+.cookie-bar .ck-link{color:#d99bb0 !important;}
+
+
+/* Move FAQ plus icon closer to question (v31) */
+.faq-item summary{
+  justify-content:flex-start !important;
+  gap:10px !important;
+  padding:18px 16px !important;
+}
+.faq-ans{
+  padding:0 16px 18px !important;
+}
+
 </style>
 </head>
 <body>
@@ -1317,7 +1538,7 @@ header .cart-btn .cart-count{
   let WHATSAPP = '972545261803';
   let ADMIN_EMAIL = 'msnhelpcontact@gmail.com';
   const SETTINGS_KEY = 'mn_settings_v1';
-  const PRODUCTS_KEY = 'mn_products_v27';
+  const PRODUCTS_KEY = 'mn_products_v31';
   const ORDERS_KEY = 'mn_orders_v1';
   const QUESTIONS_KEY = 'mn_questions_v1';
   const CANCELS_KEY = 'mn_cancels_v1';
