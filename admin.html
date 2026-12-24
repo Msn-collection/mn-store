@@ -2,13 +2,13 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self'; font-src 'self' data:; connect-src 'self' data: blob: ; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M&amp;N — פאנל ניהול פנימי</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script src="vendor/chart-4.4.1.js"></script>
 <style>
 :root{
   --bg:#0c0a0b;
@@ -316,7 +316,7 @@ tr:last-child td{border-bottom:none}
       <button type="submit" class="btn btn-block">כניסה לפאנל</button>
       <div id="loginErr" class="err-msg"></div>
     </form>
-    <div class="hint-box">סיסמת ברירת מחדל: <strong>mn2027</strong> (אפשר לשנות בכל עת בלשונית הגדרות).</div>
+    <div class="hint-box" id="gateHint"></div>
   </div>
 </div>
 
@@ -451,7 +451,7 @@ tr:last-child td{border-bottom:none}
         <div class="topbar">
           <div>
             <h1>הזמנות, הכנסות וביטולים</h1>
-            <p>מעקב מלא אחרי הזמנות מהאתר והזמנות ידניות מוואטסאפ, ביט או פייבוקס.</p>
+            <p>הזמנות שמוסיפים כאן ידנית ונשמרות רק בדפדפן הזה. הזמנות וביטולים מהאתר מופיעים בגיליון ההזמנות בגוגל ובמייל.</p>
           </div>
           <div class="top-actions">
             <button type="button" class="btn btn-ghost btn-sm" id="btnExportCsv">ייצוא CSV</button>
@@ -490,12 +490,14 @@ tr:last-child td{border-bottom:none}
             <p>העלאת מוצרים חדשים, עריכת מחירים, תמונות, תגים וזמינות מלאי.</p>
           </div>
           <div class="top-actions">
-            <button type="button" class="btn btn-ghost btn-sm" id="btnCopyProducts">העתקת קוד מוצרים</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="btnResetProducts">איפוס ל-7 ברירת מחדל</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnDlProducts">הורדת products.js לפרסום</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCopyProducts">העתקת קוד מוצרים</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnResetProducts">איפוס לקטלוג המקורי</button>
             <button type="button" class="btn btn-sm" id="btnAddProduct">+ הוספת מוצר חדש</button>
           </div>
         </div>
 
+        <p id="syncState" role="status" style="margin:0 0 16px;font-weight:600"></p>
         <div id="productsGrid" class="prod-grid"></div>
       </section>
 
@@ -513,16 +515,12 @@ tr:last-child td{border-bottom:none}
             <div class="card-head"><h2>הגדרות כלליות</h2></div>
             <form id="settingsForm">
               <div class="field">
-                <label for="setEmail">מייל מנהל להתראות והזמנות (ויצירת קשר באתר)</label>
+                <label for="setEmail">מייל ליצירת קשר (לתצוגה בדפדפן הזה בלבד)</label>
                 <input id="setEmail" type="email" dir="ltr" placeholder="msnhelpcontact@gmail.com">
               </div>
               <div class="field">
-                <label for="setWa">מספר וואטסאפ להזמנות (כולל קידומת, למשל 972501234567)</label>
-                <input id="setWa" type="tel" placeholder="972501234567">
-              </div>
-              <div class="field">
-                <label for="setPass">סיסמת כניסה לפאנל</label>
-                <input id="setPass" type="text" placeholder="mn2027">
+                <label for="setPass">סיסמה חדשה לפאנל (8 תווים לפחות)</label>
+                <input id="setPass" type="password" autocomplete="new-password" minlength="8" placeholder="ריק = בלי שינוי">
               </div>
               <button type="submit" class="btn">שמירת הגדרות</button>
             </form>
@@ -571,12 +569,11 @@ tr:last-child td{border-bottom:none}
           <label for="pCat">קטגוריה</label>
           <select id="pCat">
             
-            <option value="long-sleeve">חולצות ארוכות</option>
             
             
             <option value="hats">כובעים</option>
-            <option value="shoes">נעליים</option>
             <option value="watches">שעונים</option>
+            <option value="jewelry">תכשיטים</option>
           </select>
         </div>
         <div class="field" id="pSubWrap" hidden>
@@ -589,7 +586,11 @@ tr:last-child td{border-bottom:none}
         </div>
         <div class="field">
           <label for="pPrice">מחיר (₪) *</label>
-          <input id="pPrice" type="number" min="1" required placeholder="249">
+          <input id="pPrice" type="number" min="1" step="0.01" required placeholder="249">
+        </div>
+        <div class="field">
+          <label for="pOld">מחיר קודם (₪), רק אם באמת נמכר בו</label>
+          <input id="pOld" type="number" min="0" step="0.01" placeholder="ריק = בלי מבצע">
         </div>
         <div class="field">
           <label for="pStock">זמינות במלאי</label>
@@ -689,9 +690,14 @@ tr:last-child td{border-bottom:none}
 <div id="toast" class="toast" hidden></div>
 
 <script>
+// v57: התמונות עברו ל-webp. מעדכן נתונים שנשמרו בדפדפן בגרסה קודמת.
+try { ['mn_products_v51', 'mn_streetwear_cart_v4'].forEach(k => { const v = localStorage.getItem(k); if (v && /images\/[\w-]+\.jpg/.test(v)) localStorage.setItem(k, v.replace(/(images\/[\w-]+)\.jpg/g, '$1.webp')); }); } catch (e) {}
+</script>
+<script src="products.js"></script>
+<script>
 (() => {
   const SETTINGS_KEY = 'mn_settings_v1';
-  const PRODUCTS_KEY = 'mn_products_v27';
+  const PRODUCTS_KEY = 'mn_products_v51';
   const ORDERS_KEY = 'mn_orders_v1';
   const QUESTIONS_KEY = 'mn_questions_v1';
   const CANCELS_KEY = 'mn_cancels_v1';
@@ -701,960 +707,7 @@ tr:last-child td{border-bottom:none}
     return Number.isInteger(num) ? String(num) : num.toFixed(2);
   };
 
-  const DEFAULT_PRODUCTS = [
-  {
-    "id": "wt-paazomu-main",
-    "name": "שעון PAAZOMU מתומן מפלדת אל-חלד",
-    "name_en": "PAAZOMU Octagonal Stainless Steel Watch",
-    "dept": "watches",
-    "cat": "watches",
-    "sub": null,
-    "jeanLen": null,
-    "price": 229.9,
-    "color": "שחור מלא",
-    "color_en": "Black Black",
-    "badge": "דרופ שעונים",
-    "badge_en": "Watch Drop",
-    "sizes": [
-      "ONE SIZE"
-    ],
-    "colors": [
-      {
-        "he": "שחור מלא",
-        "en": "Black Black",
-        "hex": "#202226",
-        "img": "images/watermarked_img_13951059779882094972.jpg",
-        "sideImg": "images/watermarked_img_2158880000655329253.jpg",
-        "closeupImg": "images/watermarked_img_8242920062987804150.jpg"
-      },
-      {
-        "he": "רוז גולד / לוח שחור",
-        "en": "Rose Gold / Black",
-        "hex": "#b76e5c",
-        "img": "images/watermarked_img_17602174999657542768.jpg",
-        "sideImg": "images/watermarked_img_14127716903084363752.jpg",
-        "closeupImg": "images/watermarked_img_17531921068084464510.jpg"
-      },
-      {
-        "he": "רוז גולד / לוח לבן",
-        "en": "Rose Gold / White",
-        "hex": "#d9a08f",
-        "img": "images/watermarked_img_11287897671570240956.jpg",
-        "sideImg": "images/watermarked_img_920093064330968891.jpg",
-        "closeupImg": "images/watermarked_img_3467314577586399725.jpg"
-      },
-      {
-        "he": "רוז גולד / לוח כחול",
-        "en": "Rose Gold / Blue",
-        "hex": "#4a5e78",
-        "img": "images/watermarked_img_6860870541463311912.jpg",
-        "sideImg": "images/watermarked_img_8344331885811320807.jpg",
-        "closeupImg": "images/watermarked_img_1119408841867623448.jpg"
-      },
-      {
-        "he": "כסוף / לוח שחור",
-        "en": "Silver / Black",
-        "hex": "#686e75",
-        "img": "images/watermarked_img_13751302706464395121.jpg",
-        "sideImg": "images/watermarked_img_5316199440578996984.jpg",
-        "closeupImg": "images/watermarked_img_14709337145687487338.jpg"
-      },
-      {
-        "he": "כסוף / לוח לבן",
-        "en": "Silver / White",
-        "hex": "#e8eaed",
-        "img": "images/watermarked_img_4295689852433902530.jpg",
-        "sideImg": "images/watermarked_img_14662480305892933069.jpg",
-        "closeupImg": "images/watermarked_img_10581491672448942158.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_13951059779882094972.jpg",
-    "desc": "פלדת אל-חלד (סטיינלס סטיל) – לא משחיר. עיצוב מתומן אייקוני, עמיד למים ועם תאריכון מואר – כל 6 הצבעים שבמלאי בלחיצה אחת.",
-    "desc_en": "Stainless steel – tarnish-free & won't turn black. Iconic octagonal bezel, waterproof with luminous date."
-  },
-  {
-    "id": "wt-poedagar-square",
-    "name": "שעון POEDAGAR מרובע + קופסת מתנה",
-    "name_en": "POEDAGAR Square Watch + Gift Box",
-    "dept": "watches",
-    "cat": "watches",
-    "sub": null,
-    "jeanLen": null,
-    "price": 169.9,
-    "color": "כסף / לוח לבן",
-    "color_en": "Silver / White Dial",
-    "badge": "מומלץ",
-    "badge_en": "Recommended",
-    "sizes": [
-      "ONE SIZE"
-    ],
-    "colors": [
-      {
-        "he": "כסף / לוח לבן",
-        "en": "Silver / White",
-        "hex": "#e5e7eb",
-        "img": "images/watermarked_img_15466162663301055561.jpg",
-        "sideImg": "images/watermarked_img_7461340282085545710.jpg",
-        "closeupImg": "images/watermarked_img_4333623287285384914.jpg"
-      },
-      {
-        "he": "כסף / לוח ירוק",
-        "en": "Silver / Green",
-        "hex": "#165c43",
-        "img": "images/watermarked_img_657471900030874930.jpg",
-        "sideImg": "images/watermarked_img_498955018888474447.jpg",
-        "closeupImg": "images/watermarked_img_5045989420728577837.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_15466162663301055561.jpg",
-    "desc": "פלדת אל-חלד (סטיינלס סטיל) – לא משחיר. קייס מרובע נקי עם לוח פסים, עמיד למים ומגיע עם קופסת מתנה ומתקן קיצור רצועה.",
-    "desc_en": "Stainless steel – tarnish-free & won't turn black. Sleek square-rounded watch with gift box and strap adjuster."
-  },
-  {
-    "id": "wt-square-turquoise",
-    "name": "שעון מתומן כסוף – לוח טורקיז",
-    "name_en": "Silver Octagonal Watch – Turquoise Dial",
-    "dept": "watches",
-    "cat": "watches",
-    "sub": null,
-    "jeanLen": null,
-    "price": 249.9,
-    "color": "כסף / לוח טורקיז",
-    "color_en": "Silver / Turquoise",
-    "badge": "לוק קיץ-חורף",
-    "badge_en": "Statement Dial",
-    "sizes": [
-      "ONE SIZE"
-    ],
-    "colors": [
-      {
-        "he": "כסף / לוח טורקיז",
-        "en": "Silver / Turquoise",
-        "hex": "#2bb3c0",
-        "img": "images/watermarked_img_16849539286313857718.jpg",
-        "sideImg": "images/watermarked_img_462548297224557916.jpg",
-        "closeupImg": "images/watermarked_img_2499099460336527428.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_16849539286313857718.jpg",
-    "desc": "פלדת אל-חלד (סטיינלס סטיל) – לא משחיר. לוח טורקיז שגונב את ההצגה בגוף פלדת אל-חלד מוברשת – תוספת חובה ללוק נקי.",
-    "desc_en": "Stainless steel – tarnish-free & won't turn black. Eye-catching turquoise dial in brushed steel.",
-    "views": [
-      {
-        "key": "front",
-        "he": "חזית",
-        "en": "Front"
-      },
-      {
-        "key": "side",
-        "he": "צד",
-        "en": "Side",
-        "img": "images/watermarked_img_462548297224557916.jpg"
-      }
-    ]
-  },
-  {
-    "id": "wt-longlux-skeleton",
-    "name": "שעון שלד אוטומטי LONGLUX 40 מ״מ",
-    "name_en": "LONGLUX Automatic Skeleton Watch 40mm",
-    "dept": "watches",
-    "cat": "watches",
-    "sub": null,
-    "jeanLen": null,
-    "price": 229.9,
-    "color": "כסף / כחול",
-    "color_en": "Blue Silver",
-    "badge": "מכני אוטומטי",
-    "badge_en": "Automatic",
-    "sizes": [
-      "ONE SIZE"
-    ],
-    "colors": [
-      {
-        "he": "כסף / כחול",
-        "en": "Blue Silver",
-        "hex": "#29689a",
-        "img": "images/watermarked_img_12300347976301277226.jpg",
-        "sideImg": "images/watermarked_img_9286908075887544234.jpg",
-        "closeupImg": "images/watermarked_img_2134259269289865208.jpg"
-      },
-      {
-        "he": "זהב / לבן",
-        "en": "Gold & White",
-        "hex": "#d4af37",
-        "img": "images/watermarked_img_5313364293893812007.jpg",
-        "sideImg": "images/watermarked_img_7803212414031746404.jpg",
-        "closeupImg": "images/watermarked_img_13916451673134458776.jpg"
-      },
-      {
-        "he": "זהב מלא",
-        "en": "Gold",
-        "hex": "#c89b2b",
-        "img": "images/watermarked_img_15029882335065566746.jpg",
-        "sideImg": "images/watermarked_img_18090068997405006713.jpg",
-        "closeupImg": "images/watermarked_img_15381228038064500295.jpg"
-      },
-      {
-        "he": "זהב / שחור",
-        "en": "Gold Black",
-        "hex": "#332914",
-        "img": "images/watermarked_img_8095991847465469508.jpg",
-        "sideImg": "images/watermarked_img_16473375014913080563.jpg",
-        "closeupImg": "images/watermarked_img_5041208210306804179.jpg"
-      },
-      {
-        "he": "שחור מלא",
-        "en": "Black",
-        "hex": "#16171a",
-        "img": "images/watermarked_img_3875579981166463135.jpg",
-        "sideImg": "images/watermarked_img_884696713406042654.jpg",
-        "closeupImg": "images/watermarked_img_3459900519903043093.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_12300347976301277226.jpg",
-    "desc": "פלדת אל-חלד (סטיינלס סטיל) – לא משחיר. מנגנון שלד פתוח ללא סוללה – לחצו על הצבע כדי לראות את השעון בזמן אמת.",
-    "desc_en": "Stainless steel – tarnish-free & won't turn black. Self-winding open-heart mechanical movement in 5 colors."
-  },
-  {
-    "id": "wt-longlux-iced",
-    "name": "שעון שלד משובץ LONGLUX 8057ZK",
-    "name_en": "LONGLUX Iced Skeleton Automatic 8057ZK",
-    "dept": "watches",
-    "cat": "watches",
-    "sub": null,
-    "jeanLen": null,
-    "price": 269.9,
-    "color": "זהב מלא משובץ",
-    "color_en": "8057ZK Golden",
-    "badge": "בזל משובץ",
-    "badge_en": "Iced Bezel",
-    "sizes": [
-      "ONE SIZE"
-    ],
-    "colors": [
-      {
-        "he": "זהב מלא",
-        "en": "Golden",
-        "hex": "#d4af37",
-        "img": "images/watermarked_img_6119468672092984691.jpg",
-        "sideImg": "images/watermarked_img_10137315754226557968.jpg",
-        "closeupImg": "images/watermarked_img_12370597850683308621.jpg"
-      },
-      {
-        "he": "כסף–זהב / שחור",
-        "en": "Gold Black Two-Tone",
-        "hex": "#8c7d55",
-        "img": "images/watermarked_img_14951719115740065423.jpg",
-        "sideImg": "images/watermarked_img_11072522588093637565.jpg",
-        "closeupImg": "images/watermarked_img_17479643863189317869.jpg"
-      },
-      {
-        "he": "כסף–זהב / לבן",
-        "en": "Golden White Two-Tone",
-        "hex": "#c9c0a8",
-        "img": "images/watermarked_img_12050647167142443588.jpg",
-        "sideImg": "images/watermarked_img_9775901262856011426.jpg",
-        "closeupImg": "images/watermarked_img_3082479334011605237.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_6119468672092984691.jpg",
-    "desc": "פלדת אל-חלד (סטיינלס סטיל) – לא משחיר. שילוב מנצח של מנגנון שלד פתוח ובזל משובץ אבנים נוצצות שמושך כל מבט.",
-    "desc_en": "Stainless steel – tarnish-free & won't turn black. Open skeleton dial with sparkling iced-out crystal bezel."
-  },
-  {
-    "id": "wt-matte-duo",
-    "name": "סט 2 שעוני קוורץ מתומנים מט (שחור + לבן)",
-    "name_en": "2-Piece Matte Octagonal Watch Set (Black + White)",
-    "dept": "watches",
-    "cat": "watches",
-    "sub": null,
-    "jeanLen": null,
-    "price": 169.9,
-    "color": "שחור מט + לבן מט",
-    "color_en": "Matte Black + White",
-    "badge": "סט 2 יחידות",
-    "badge_en": "2-Piece Set",
-    "sizes": [
-      "ONE SIZE"
-    ],
-    "colors": [
-      {
-        "he": "שחור מט + לבן מט",
-        "en": "Black + White Set",
-        "hex": "#222428",
-        "img": "images/watermarked_img_3818909873625461352.jpg",
-        "sideImg": "images/watermarked_img_17708562393431755552.jpg",
-        "closeupImg": "images/watermarked_img_15246303872428571608.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_3818909873625461352.jpg",
-    "desc": "פלדת אל-חלד (סטיינלס סטיל) – לא משחיר. שני שעונים במחיר של אחד – שחור מט ולבן מט שסוגרים כל אאוטפיט בסטייל.",
-    "desc_en": "Stainless steel – tarnish-free & won't turn black. Two sleek matte octagonal quartz watches in one value pack.",
-    "views": [
-      {
-        "key": "front",
-        "he": "חזית",
-        "en": "Front"
-      },
-      {
-        "key": "side",
-        "he": "צד",
-        "en": "Side",
-        "img": "images/watermarked_img_17708562393431755552.jpg"
-      }
-    ]
-  },
-  {
-    "id": "hat-na-wings",
-    "name": "כובע NA סגור מאחורה – מצחייה שטוחה",
-    "name_en": "NA Closed-Back Flat-Bill Cap",
-    "dept": "hats",
-    "cat": "hats",
-    "sub": null,
-    "jeanLen": null,
-    "price": 129.9,
-    "recommended": true,
-    "color": "שחור",
-    "color_en": "Black",
-    "badge": "מומלץ · סגור מאחורה",
-    "badge_en": "Recommended · Closed Back",
-    "sizes": [
-      "ONE SIZE"
-    ],
-    "colors": [
-      {
-        "he": "שחור",
-        "en": "Black",
-        "hex": "#18191b",
-        "img": "images/watermarked_img_13241696885730854610.jpg",
-        "backImg": "images/watermarked_img_13203608315925062531.jpg",
-        "sideImg": "images/watermarked_img_10624364645435200032.jpg",
-        "closeupImg": "images/watermarked_img_6945775833806538042.jpg"
-      },
-      {
-        "he": "קאמו (הסוואה)",
-        "en": "Camo",
-        "hex": "#545b43",
-        "img": "images/watermarked_img_4449233773839532760.jpg",
-        "backImg": "images/watermarked_img_5153898854653917259.jpg",
-        "sideImg": "images/watermarked_img_12454477212147889153.jpg",
-        "closeupImg": "images/watermarked_img_11103352312034444277.jpg"
-      },
-      {
-        "he": "כחול נייבי",
-        "en": "Navy Blue",
-        "hex": "#1d2c4a",
-        "img": "images/watermarked_img_2237497135570116704.jpg",
-        "backImg": "images/watermarked_img_13795774490435250406.jpg",
-        "sideImg": "images/watermarked_img_13402686569780820888.jpg",
-        "closeupImg": "images/watermarked_img_5674329714652689118.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_13241696885730854610.jpg",
-    "backImg": "images/watermarked_img_13203608315925062531.jpg",
-    "desc": "מומלץ! כובע סגור מאחורה עם רקמת NA תלת־ממדית והילה צהובה, ורקמת כנפיים מאחורה – תצוגת מקדימה/מאחורה בכל 3 הצבעים שבמלאי.",
-    "desc_en": "Recommended! Solid closed-back cap with 3D NA embroidery and rear wing embroidery across all 3 in-stock colors."
-  },
-  {
-    "id": "hat-reaper-crew",
-    "name": "כובע REAPER CREW רקום",
-    "name_en": "REAPER CREW Embroidered Cap",
-    "dept": "hats",
-    "cat": "hats",
-    "sub": null,
-    "jeanLen": null,
-    "price": 129.9,
-    "color": "שחור",
-    "color_en": "Black",
-    "badge": "סגור מאחורה",
-    "badge_en": "Closed Back",
-    "sizes": [
-      "ONE SIZE"
-    ],
-    "colors": [
-      {
-        "he": "שחור",
-        "en": "Black",
-        "hex": "#141416",
-        "img": "images/watermarked_img_46741101837811445.jpg",
-        "sideImg": "images/watermarked_img_11380556878561431111.jpg",
-        "closeupImg": "images/watermarked_img_16271026306888784316.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_46741101837811445.jpg",
-    "desc": "כובע דארק קלאסי, סגור מאחורה, עם רקמה חדה שמתאימה לכל לוק.",
-    "desc_en": "Dark closed-back cap essential with crisp contrast embroidery.",
-    "views": [
-      {
-        "key": "front",
-        "he": "מאחורה",
-        "en": "Back"
-      },
-      {
-        "key": "side",
-        "he": "צד",
-        "en": "Side",
-        "img": "images/watermarked_img_11380556878561431111.jpg"
-      }
-    ]
-  },
-  {
-    "id": "hat-plain-closed",
-    "name": "כובע בייסבול חלק סגור מאחורה (57-58CM)",
-    "name_en": "Minimalist Closed-Back Fitted Cap (57-58cm)",
-    "dept": "hats",
-    "cat": "hats",
-    "sub": null,
-    "jeanLen": null,
-    "price": 99.9,
-    "oldPrice": 119,
-    "color": "שחור חלק",
-    "color_en": "Matte Black",
-    "badge": "מבצע · סגור מאחורה",
-    "badge_en": "Sale · Closed Back",
-    "sizes": [
-      "57-58CM"
-    ],
-    "colors": [
-      {
-        "he": "שחור חלק",
-        "en": "Black",
-        "hex": "#1c1d20",
-        "img": "images/watermarked_img_14790501576906681793.jpg",
-        "sideImg": "images/watermarked_img_14751119730101044095.jpg",
-        "backImg": "images/watermarked_img_11992318740321034175.jpg",
-        "closeupImg": "images/watermarked_img_15880356053655620263.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_14790501576906681793.jpg",
-    "backImg": "images/watermarked_img_11992318740321034175.jpg",
-    "desc": "במבצע ₪99.90 במקום ₪119! כובע סגור מאחורה בלי לוגו מיותר, גזרה נקייה שיושבת בול על הראש (מידה 57-58 ס״מ).",
-    "desc_en": "On sale: ₪99.90 instead of ₪119! Clean unbranded closed-back fitted cap (size 57-58cm).",
-    "views": [
-      {
-        "key": "front",
-        "he": "מקדימה",
-        "en": "Front"
-      },
-      {
-        "key": "side",
-        "he": "צד",
-        "en": "Side",
-        "img": "images/watermarked_img_14751119730101044095.jpg"
-      },
-      {
-        "key": "back",
-        "he": "מאחורה",
-        "en": "Back",
-        "img": "images/watermarked_img_11992318740321034175.jpg"
-      }
-    ]
-  },
-  {
-    "id": "hat-asher-distressed",
-    "name": "כובע קרוע Asher / LoL עם סיכות ביטחון",
-    "name_en": "Asher / LoL Distressed Safety-Pin Cap",
-    "dept": "hats",
-    "cat": "hats",
-    "sub": null,
-    "jeanLen": null,
-    "price": 119.9,
-    "oldPrice": 169,
-    "color": "לבן",
-    "color_en": "White",
-    "badge": "מבצע",
-    "badge_en": "Sale",
-    "sizes": [
-      "ONE SIZE"
-    ],
-    "colors": [
-      {
-        "he": "לבן",
-        "en": "White",
-        "hex": "#f2f1ed",
-        "img": "images/watermarked_img_14390458021946710860.jpg",
-        "sideImg": "images/watermarked_img_15785091682432358763.jpg",
-        "closeupImg": "images/watermarked_img_13868112779930752607.jpg",
-        "backImg": "images/watermarked_img_8053081604270203934.jpg"
-      },
-      {
-        "he": "ירוק מרווה",
-        "en": "Sage Green",
-        "hex": "#74a58f",
-        "img": "images/watermarked_img_12346811484224229082.jpg",
-        "sideImg": "images/watermarked_img_8702632901275863695.jpg",
-        "closeupImg": "images/watermarked_img_15634366227395179862.jpg",
-        "backImg": "images/watermarked_img_9937345960104747879.jpg"
-      },
-      {
-        "he": "בז׳ / חאקי",
-        "en": "Beige / Khaki",
-        "hex": "#d9ceb8",
-        "img": "images/watermarked_img_12754071330973620474.jpg",
-        "sideImg": "images/watermarked_img_12210125962643781325.jpg",
-        "closeupImg": "images/watermarked_img_6049548449956645771.jpg",
-        "backImg": "images/watermarked_img_5167591667926352411.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_14390458021946710860.jpg",
-    "desc": "במבצע ₪119.90 במקום ₪169! לוק משופשף ומדליק עם קרעים, רקמת Asher/LoL וסיכות ביטחון אמיתיות בצד.",
-    "desc_en": "On sale: ₪119.90 instead of ₪169! Washed distressed cap with embroidered graphics and metal safety pin detail."
-  },
-  {
-    "id": "hat-star-trucker",
-    "name": "כובע רשת טראקר כוכבים וספינה",
-    "name_en": "5-Star Ship Mesh Trucker Cap",
-    "dept": "hats",
-    "cat": "hats",
-    "sub": null,
-    "jeanLen": null,
-    "price": 119.9,
-    "oldPrice": 169,
-    "color": "שחור",
-    "color_en": "Black",
-    "badge": "מבצע",
-    "badge_en": "Sale",
-    "sizes": [
-      "ONE SIZE"
-    ],
-    "colors": [
-      {
-        "he": "שחור",
-        "en": "Black",
-        "hex": "#16171a",
-        "img": "images/watermarked_img_10251654265759793541.jpg",
-        "backImg": "images/watermarked_img_14475803929939224745.jpg",
-        "sideImg": "images/watermarked_img_4097520954148067828.jpg",
-        "closeupImg": "images/watermarked_img_3769169620636272701.jpg"
-      },
-      {
-        "he": "אפור",
-        "en": "Grey",
-        "hex": "#b7b8b3",
-        "img": "images/watermarked_img_11589984130431122039.jpg",
-        "backImg": "images/watermarked_img_8698349344441113873.jpg",
-        "sideImg": "images/watermarked_img_5459565582033104429.jpg",
-        "closeupImg": "images/watermarked_img_10374824091210413696.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_10251654265759793541.jpg",
-    "desc": "במבצע ₪119.90 במקום ₪169! כובע רשת נושם עם רקמת 5 כוכבים ואונייה מקדימה וכוכבים בצד – אחד הדגמים הנמכרים ברשת.",
-    "desc_en": "On sale: ₪119.90 instead of ₪169! Breathable mesh trucker cap with embroidered 5-star ship logo."
-  },
-  {
-    "id": "hat-flame-kippah",
-    "cat": "hats",
-    "name": "כיפה להבה בסטייל",
-    "name_en": "Flame Embroidered Velvet Kippah",
-    "price": 49.9,
-    "badge": "חדש · רקמת להבה",
-    "badge_en": "New · Flame Stitch",
-    "desc": "כיפת קטיפה רכה ואיכותית בקוטר 18 ס״מ עם 4 פאנלים תפורים ורקמת להבה כסופה בולטת. מגיעה ב-6 צבעים במלאי.",
-    "desc_en": "Soft 18cm velvet 4-panel kippah featuring crisp metallic silver flame embroidery. Available in 6 in-stock colors.",
-    "sizes": [
-      "18 ס״מ (ONE SIZE)"
-    ],
-    "img": "images/watermarked_img_6522265603188717363.jpg",
-    "colors": [
-      {
-        "he": "שחור",
-        "en": "Black",
-        "hex": "#16171a",
-        "img": "images/watermarked_img_6522265603188717363.jpg",
-        "sideImg": "images/watermarked_img_7166391285112618881.jpg"
-      },
-      {
-        "he": "לבן",
-        "en": "White",
-        "hex": "#f2f2f2",
-        "img": "images/watermarked_img_5977574977276139242.jpg",
-        "sideImg": "images/watermarked_img_16613540273024716315.jpg"
-      },
-      {
-        "he": "אפור",
-        "en": "Grey",
-        "hex": "#6c7075",
-        "img": "images/watermarked_img_2621712998577759226.jpg",
-        "sideImg": "images/watermarked_img_6603667602563957492.jpg"
-      },
-      {
-        "he": "תכלת / כחול מעושן",
-        "en": "Light Blue",
-        "hex": "#5f7a90",
-        "img": "images/watermarked_img_3065048502797099124.jpg",
-        "sideImg": "images/watermarked_img_15150019021644349896.jpg"
-      },
-      {
-        "he": "סגול",
-        "en": "Purple",
-        "hex": "#6b4785",
-        "img": "images/watermarked_img_7033658571686336024.jpg",
-        "sideImg": "images/watermarked_img_11572691683798280468.jpg"
-      },
-      {
-        "he": "צהוב / זהב",
-        "en": "Yellow / Gold",
-        "hex": "#c9a43d",
-        "img": "images/watermarked_img_7817906195894516838.jpg",
-        "sideImg": "images/watermarked_img_3755337374388594030.jpg"
-      }
-    ]
-  },
-  {
-    "id": "jw-cuban-chain",
-    "name": "שרשרת קובנית מיאמי משובצת 14 מ״מ",
-    "name_en": "14mm Iced Miami Cuban Link Chain",
-    "dept": "jewelry",
-    "cat": "jewelry",
-    "sub": null,
-    "jeanLen": null,
-    "price": 119.9,
-    "color": "זהב",
-    "color_en": "Gold",
-    "badge": "מומלץ",
-    "badge_en": "Recommended",
-    "sizes": [
-      "ONE SIZE"
-    ],
-    "colors": [
-      {
-        "he": "זהב",
-        "en": "Gold",
-        "hex": "#d4af37",
-        "img": "images/watermarked_img_3708794065581002263.jpg"
-      },
-      {
-        "he": "כסף (קלאסי)",
-        "en": "Silver 1",
-        "hex": "#cfd4da",
-        "img": "images/watermarked_img_614495142201678767.jpg"
-      },
-      {
-        "he": "כסף (סוגר מרובע)",
-        "en": "Silver Box Clasp",
-        "hex": "#9aa3ad",
-        "img": "images/watermarked_img_13209032538548924220.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_3708794065581002263.jpg",
-    "desc": "עובי 14 מ״מ מרשים עם שיבוץ כפול שמחזיר אור מכל זווית. אפשר לרכוש גם בסט עם הצמיד הקובני ב-₪199.90 בלבד (במקום ₪220)!",
-    "desc_en": "Heavy 14mm double-row iced Cuban link chain. Also available as a matching set with the Cuban bracelet for ₪199.90 (instead of ₪220)."
-  },
-  {
-    "id": "jw-cuban-bracelet",
-    "name": "צמיד קובני מיאמי משובץ",
-    "name_en": "Iced Miami Cuban Link Bracelet",
-    "dept": "jewelry",
-    "cat": "jewelry",
-    "sub": null,
-    "jeanLen": null,
-    "price": 99.9,
-    "color": "כסף",
-    "color_en": "Silver",
-    "badge": "מומלץ",
-    "badge_en": "Recommended",
-    "sizes": [
-      "ONE SIZE"
-    ],
-    "colors": [
-      {
-        "he": "כסף",
-        "en": "Silver",
-        "hex": "#cfd4da",
-        "img": "images/watermarked_img_8542420078661445456.jpg"
-      },
-      {
-        "he": "זהב",
-        "en": "Gold",
-        "hex": "#d4af37",
-        "img": "images/watermarked_img_16998037695836759331.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_8542420078661445456.jpg",
-    "desc": "התאמה מושלמת לשרשרת הקובנית או לשעון – סוגר קופסה חזק וגימור אייסט־אאוט. אפשר לרכוש בסט עם השרשרת הקובנית ב-₪199.90 (במקום ₪220)!",
-    "desc_en": "Bold iced Cuban wrist bracelet. Also available as a matching set with the Cuban chain for ₪199.90 (instead of ₪220)."
-  },
-  {
-    "id": "jw-cuban-set",
-    "name": "סט קובני מיאמי (שרשרת + צמיד)",
-    "name_en": "Miami Cuban Set (Chain + Bracelet)",
-    "dept": "jewelry",
-    "cat": "jewelry",
-    "sub": null,
-    "jeanLen": null,
-    "price": 199.9,
-    "oldPrice": 220,
-    "color": "זהב / כסף",
-    "color_en": "Gold / Silver",
-    "badge": "סט משתלם",
-    "badge_en": "Value Set",
-    "sizes": [
-      "ONE SIZE"
-    ],
-    "colors": [
-      {
-        "he": "זהב (שרשרת + צמיד)",
-        "en": "Gold Set",
-        "hex": "#d4af37",
-        "img": "images/watermarked_img_6732661189531047386.jpg"
-      },
-      {
-        "he": "כסף (שרשרת + צמיד)",
-        "en": "Silver Set",
-        "hex": "#cfd4da",
-        "img": "images/watermarked_img_17621796147810097370.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_6732661189531047386.jpg",
-    "desc": "הסט המלא במחיר מוזל: שרשרת קובנית 14 מ״מ + צמיד קובני משובץ ב-₪199.90 במקום ₪220.",
-    "desc_en": "Complete iced set: 14mm Cuban chain + matching Cuban bracelet for ₪199.90 instead of ₪220."
-  },
-  {
-    "id": "jw-tennis-necklace",
-    "name": "שרשרת טניס משובצת 20 אינץ׳",
-    "name_en": "20\" Iced Tennis Necklace",
-    "dept": "jewelry",
-    "cat": "jewelry",
-    "sub": null,
-    "jeanLen": null,
-    "price": 169.9,
-    "color": "זהב",
-    "color_en": "Gold",
-    "badge": "מומלץ",
-    "badge_en": "Recommended",
-    "sizes": [
-      "50CM / 20\""
-    ],
-    "colors": [
-      {
-        "he": "זהב",
-        "en": "Gold",
-        "hex": "#d4af37",
-        "img": "images/watermarked_img_15218967687909190495.jpg"
-      },
-      {
-        "he": "כסף",
-        "en": "Silver",
-        "hex": "#d6dbe0",
-        "img": "images/watermarked_img_1930028114916238851.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_15218967687909190495.jpg",
-    "desc": "ברק עדין ויוקרתי שמשדרג כל טי־שירט או יציאה בערב. קחו את הסט יחד עם צמיד הטניס ב-₪249.90 במקום ₪290!",
-    "desc_en": "Classic 20-inch iced tennis necklace. Pair with the tennis bracelet in our bundle set for ₪249.90 (instead of ₪290)."
-  },
-  {
-    "id": "jw-tennis-bracelet",
-    "name": "צמיד טניס 4 מ״מ משובץ זירקון",
-    "name_en": "4mm Zirconia Tennis Bracelet",
-    "dept": "jewelry",
-    "cat": "jewelry",
-    "sub": null,
-    "jeanLen": null,
-    "price": 119.9,
-    "color": "כסף / לבן",
-    "color_en": "Silver / White",
-    "badge": "8 צבעים במלאי",
-    "badge_en": "8 Colors",
-    "sizes": [
-      "ONE SIZE"
-    ],
-    "colors": [
-      {
-        "he": "כסף / לבן",
-        "en": "White / Silver",
-        "hex": "#e5e7eb",
-        "img": "images/watermarked_img_1078545771032214340.jpg"
-      },
-      {
-        "he": "זהב",
-        "en": "Gold",
-        "hex": "#d4af37",
-        "img": "images/watermarked_img_4679496802474366951.jpg"
-      },
-      {
-        "he": "שחור",
-        "en": "Black",
-        "hex": "#18191c",
-        "img": "images/watermarked_img_3866138932542567878.jpg"
-      },
-      {
-        "he": "אדום",
-        "en": "Red",
-        "hex": "#b01e2b",
-        "img": "images/watermarked_img_891386883349115406.jpg"
-      },
-      {
-        "he": "תכלת",
-        "en": "Light Blue",
-        "hex": "#2fb6d6",
-        "img": "images/watermarked_img_17699699083591685585.jpg"
-      },
-      {
-        "he": "ירוק",
-        "en": "Green",
-        "hex": "#137a52",
-        "img": "images/watermarked_img_17291782858837509706.jpg"
-      },
-      {
-        "he": "כחול כהה",
-        "en": "Deep Blue",
-        "hex": "#1d3d85",
-        "img": "images/watermarked_img_9467926826147276001.jpg"
-      },
-      {
-        "he": "ורוד",
-        "en": "Pink",
-        "hex": "#d793b2",
-        "img": "images/watermarked_img_14050914152815176030.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_1078545771032214340.jpg",
-    "desc": "צמיד טניס 4 מ״מ מנצנץ בכל 8 הצבעים. קחו את הסט יחד עם שרשרת הטניס ב-₪249.90 במקום ₪290!",
-    "desc_en": "4mm zirconia tennis bracelet in all 8 in-stock colors. Bundle with the tennis necklace for ₪249.90 (instead of ₪290)."
-  },
-  {
-    "id": "jw-tennis-set",
-    "name": "סט טניס (שרשרת + צמיד)",
-    "name_en": "Tennis Set (Necklace + Bracelet)",
-    "dept": "jewelry",
-    "cat": "jewelry",
-    "sub": null,
-    "jeanLen": null,
-    "price": 249.9,
-    "oldPrice": 290,
-    "color": "זהב / כסף",
-    "color_en": "Gold / Silver",
-    "badge": "סט משתלם",
-    "badge_en": "Value Set",
-    "sizes": [
-      "50CM + ONE SIZE"
-    ],
-    "colors": [
-      {
-        "he": "זהב (שרשרת + צמיד)",
-        "en": "Gold Set",
-        "hex": "#d4af37",
-        "img": "images/watermarked_img_9179164331325840524.jpg"
-      },
-      {
-        "he": "כסף (שרשרת + צמיד)",
-        "en": "Silver Set",
-        "hex": "#d6dbe0",
-        "img": "images/watermarked_img_14093903807762361495.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_9179164331325840524.jpg",
-    "desc": "שרשרת טניס 20 אינץ׳ + צמיד טניס 4 מ״מ ביחד ב-₪249.90 בלבד במקום ₪290.",
-    "desc_en": "20-inch iced tennis necklace + 4mm tennis bracelet bundle for ₪249.90 instead of ₪290."
-  },
-  {
-    "id": "jw-round-chain",
-    "name": "שרשרת עגולה מפלדת אל-חלד",
-    "name_en": "Round Stainless Steel Chain (2/3mm)",
-    "dept": "jewelry",
-    "cat": "jewelry",
-    "sub": null,
-    "jeanLen": null,
-    "price": 69.9,
-    "color": "כסף 2 מ״מ",
-    "color_en": "2mm Silver",
-    "badge": "עמיד למים",
-    "badge_en": "Stainless Steel",
-    "sizes": [
-      "51CM (2mm)",
-      "56CM (2mm)",
-      "70CM (3mm)"
-    ],
-    "colors": [
-      {
-        "he": "כסף (2 מ״מ / 3 מ״מ)",
-        "en": "Silver",
-        "hex": "#cfd4da",
-        "img": "images/watermarked_img_13993184344609965565.jpg"
-      },
-      {
-        "he": "זהב (2 מ״מ / 3 מ״מ)",
-        "en": "Gold",
-        "hex": "#d4af37",
-        "img": "images/watermarked_img_9936129248918257742.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_13993184344609965565.jpg",
-    "desc": "מינימליסטית, מפלדת אל-חלד – לא משחירה ועמידה ליומיום. בחרו צבע ועובי שמתאים לכם.",
-    "desc_en": "Wear-resistant minimalist round stainless steel chain – won't tarnish."
-  },
-  {
-    "id": "jw-snake-bracelet",
-    "name": "צמיד נחש אלגנטי (17 ס״מ)",
-    "name_en": "Sleek Flat Snake Bracelet (17cm)",
-    "dept": "jewelry",
-    "cat": "jewelry",
-    "sub": null,
-    "jeanLen": null,
-    "price": 59.9,
-    "color": "כסוף",
-    "color_en": "Silver-Tone",
-    "badge": "מינימליסטי",
-    "badge_en": "Minimalist",
-    "sizes": [
-      "17CM"
-    ],
-    "colors": [
-      {
-        "he": "כסוף",
-        "en": "Silver-Tone",
-        "hex": "#d5dae0",
-        "img": "images/watermarked_img_15786411607204840944.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_15786411607204840944.jpg",
-    "desc": "צמיד נחש דק ואלגנטי בגימור מבריק בגוון כסוף – משתלב מושלם לבד או ליד השעון.",
-    "desc_en": "Sleek polished silver-tone flat snake bracelet (17cm)."
-  },
-  {
-    "id": "jw-clover-tennis-bracelet",
-    "name": "צמיד טניס תלתן משובץ TOPGRILLZ",
-    "name_en": "TOPGRILLZ Iced Clover Tennis Bracelet",
-    "dept": "jewelry",
-    "cat": "jewelry",
-    "sub": null,
-    "jeanLen": null,
-    "price": 149.9,
-    "color": "כסף / שחור",
-    "color_en": "Silver / Black",
-    "badge": "חדש · משובץ",
-    "badge_en": "New · Iced",
-    "sizes": [
-      "7inch (17.8 ס״מ)"
-    ],
-    "colors": [
-      {
-        "he": "כסף / שחור",
-        "en": "Silver / Black",
-        "hex": "#1e2024",
-        "img": "images/watermarked_img_8175578951063295645.jpg",
-        "closeupImg": "images/watermarked_img_4812333877003876511.jpg"
-      }
-    ],
-    "img": "images/watermarked_img_8175578951063295645.jpg",
-    "views": [
-      {
-        "key": "front",
-        "he": "חזית",
-        "en": "Front"
-      },
-      {
-        "key": "closeup",
-        "he": "קלוז־אפ",
-        "en": "Close-Up",
-        "img": "images/watermarked_img_4812333877003876511.jpg"
-      }
-    ],
-    "desc": "צמיד טניס כסוף משובץ זירקון עם תליוני תלתן באמייל שחור מבית TOPGRILLZ – כולל זווית חזית וקלוז־אפ על השיבוץ.",
-    "desc_en": "TOPGRILLZ silver zirconia tennis bracelet with black enamel lucky clover charms (7 inch)."
-  }
-];
+  // DEFAULT_PRODUCTS נטען מהקובץ products.js (אותו קובץ שהחנות משתמשת בו)
 
   const CAT_LABELS = {
     
@@ -1663,7 +716,8 @@ tr:last-child td{border-bottom:none}
     
     'hats': 'כובעים',
     'shoes': 'נעליים',
-    'watches': 'שעונים'
+    'watches': 'שעונים',
+    'jewelry': 'תכשיטים'
   };
   const STATUS_LABELS = {
     pending: 'ממתינה', processing: 'בטיפול', shipped: 'נשלחה', completed: 'הושלמה', cancelled: 'בוטלה'
@@ -1674,8 +728,8 @@ tr:last-child td{border-bottom:none}
   const readLS = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v ?? fb; } catch { return fb; } };
   const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { toast('שגיאה בשמירה באחסון הדפדפן (ייתכן שתמונות גדולות מדי)'); return false; } };
 
-  let settings = Object.assign({ password: 'mn2027', whatsapp: '972545261803', adminEmail: 'msnhelpcontact@gmail.com' }, readLS(SETTINGS_KEY, {}));
-  let products = (() => { const p = readLS(PRODUCTS_KEY, null); if (!Array.isArray(p) || !p.length) return DEFAULT_PRODUCTS.slice(); const ids = new Set(p.map(x => x.id)); return [...p, ...DEFAULT_PRODUCTS.filter(x => !ids.has(x.id))]; })();
+  let settings = Object.assign({ adminEmail: 'msnhelpcontact@gmail.com' }, readLS(SETTINGS_KEY, {}));
+  let products = (() => { const p = readLS(PRODUCTS_KEY, null); if (!Array.isArray(p) || !p.length) return structuredClone(DEFAULT_PRODUCTS); return p; })();
   let orders = readLS(ORDERS_KEY, []);
   let questions = readLS(QUESTIONS_KEY, []);
   let cancels = readLS(CANCELS_KEY, []);
@@ -1710,12 +764,12 @@ tr:last-child td{border-bottom:none}
     try {
       const d = new Date(iso);
       return d.toLocaleString('he-IL', { day:'2-digit', month:'2-digit', year:'2-digit', hour:'2-digit', minute:'2-digit' });
-    } catch { return iso; }
+    } catch { return '—'; }
   }
   function reloadAll() {
-    settings = Object.assign({ password: 'mn2027', whatsapp: '972545261803', adminEmail: 'msnhelpcontact@gmail.com' }, readLS(SETTINGS_KEY, {}));
+    settings = Object.assign({ adminEmail: 'msnhelpcontact@gmail.com' }, readLS(SETTINGS_KEY, {}));
     const p = readLS(PRODUCTS_KEY, null);
-    products = Array.isArray(p) && p.length ? p : DEFAULT_PRODUCTS.slice();
+    products = Array.isArray(p) && p.length ? p : structuredClone(DEFAULT_PRODUCTS);
     orders = readLS(ORDERS_KEY, []);
     questions = readLS(QUESTIONS_KEY, []);
     cancels = readLS(CANCELS_KEY, []);
@@ -1723,26 +777,49 @@ tr:last-child td{border-bottom:none}
   }
 
   // Login Gate
-  $('loginForm').addEventListener('submit', e => {
+  // הסיסמה נקבעת בכניסה הראשונה בכל דפדפן ונשמרת רק כגיבוב. היא נועלת את המסך במכשיר הזה ואינה מגינה על קבצי האתר.
+  const b64 = u => btoa(String.fromCharCode(...new Uint8Array(u))), unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+  async function hashPass(pass, salt) {
+    const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveBits']);
+    return b64(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 310000 }, k, 256));
+  }
+  async function setPassword(pass) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    settings.pass = { salt: b64(salt), hash: await hashPass(pass, salt) };
+    delete settings.password;
+    return writeLS(SETTINGS_KEY, settings);
+  }
+  const gateHint = () => { $('gateHint').textContent = settings.pass ? 'שכחתם את הסיסמה? מחיקת נתוני האתר בדפדפן מאפסת אותה, וגם מוחקת שינויים שלא פורסמו.' : 'כניסה ראשונה בדפדפן הזה: בחרו סיסמה של 8 תווים לפחות. היא נשמרת רק כאן.'; };
+  delete settings.password;
+  gateHint();
+  let tries = 0;
+  $('loginForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const pass = $('loginPass').value.trim();
-    const expectedPass = String(settings.password || 'mn2027').trim();
-    if (pass === expectedPass || (expectedPass === 'mn2027' && pass.toLowerCase() === 'mn2027')) {
+    const pass = $('loginPass').value, btn = e.target.querySelector('button');
+    if (!window.crypto || !crypto.subtle) { $('loginErr').textContent = 'צריך לפתוח את הפאנל בכתובת https.'; return; }
+    if (!settings.pass && pass.length < 8) { $('loginErr').textContent = 'הסיסמה צריכה להיות באורך 8 תווים לפחות.'; return; }
+    btn.disabled = true;
+    try {
+      if (!settings.pass) await setPassword(pass);
+      else if (await hashPass(pass, unb64(settings.pass.salt)) !== settings.pass.hash) {
+        await new Promise(r => setTimeout(r, Math.min(8000, 400 * 2 ** tries++)));
+        $('loginErr').textContent = 'סיסמה שגויה. נסו שוב.';
+        return;
+      }
+      tries = 0;
       $('loginErr').textContent = '';
+      $('loginPass').value = '';
       $('gate').hidden = true;
       $('app').hidden = false;
       $('setEmail').value = settings.adminEmail || 'msnhelpcontact@gmail.com';
-      $('setWa').value = settings.whatsapp || '';
-      $('setPass').value = settings.password || 'mn2027';
       renderAll();
-    } else {
-      $('loginErr').textContent = 'סיסמה שגויה. נסו שוב.';
-    }
+    } finally { btn.disabled = false; }
   });
   $('btnLogout').addEventListener('click', () => {
     $('app').hidden = true;
     $('gate').hidden = false;
     $('loginPass').value = '';
+    gateHint();
   });
   $('btnRefresh').addEventListener('click', () => { reloadAll(); toast('הנתונים רועננו'); });
 
@@ -1813,7 +890,7 @@ tr:last-child td{border-bottom:none}
             <td><strong>${esc(o.id)}</strong></td>
             <td>${esc(o.customer)}</td>
             <td style="color:var(--pink);font-weight:700">₪${Number(o.total || 0).toLocaleString('he-IL')}</td>
-            <td><span class="status st-${o.status}">${STATUS_LABELS[o.status] || o.status}</span></td>
+            <td><span class="status st-${esc(o.status)}">${esc(STATUS_LABELS[o.status] || o.status)}</span></td>
             <td class="muted">${fmtDate(o.createdAt)}</td>
           </tr>
         `).join('')}</tbody>
@@ -1969,7 +1046,7 @@ tr:last-child td{border-bottom:none}
             <div class="muted">${esc(o.address || '')}</div>
             ${o.note ? `<div class="muted" style="color:var(--pink)">הערה: ${esc(o.note)}</div>` : ''}
           </td>
-          <td>${(o.items || []).map(it => `<div style="font-size:12.5px">• ${esc(it.name)} (${esc(it.size || '-')}) ×${it.qty || 1}</div>`).join('') || '—'}</td>
+          <td>${(o.items || []).map(it => `<div style="font-size:12.5px">• ${esc(it.name)} (${it.color ? esc(it.color) + ', ' : ''}${esc(it.size || '-')}) ×${Number(it.qty) || 1}</div>`).join('') || '—'}</td>
           <td style="font-weight:800;color:var(--pink)">₪${Number(o.total || 0).toLocaleString('he-IL')}</td>
           <td>
             <select class="o-status-sel" style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:5px 8px;font-size:12.5px">
@@ -2038,7 +1115,7 @@ tr:last-child td{border-bottom:none}
   // Manual Order Modal
   function openOrderModal() {
     const sel = $('oProd');
-    sel.innerHTML = products.map(p => `<option value="${esc(p.id)}" data-price="${p.price}">${esc(p.name)} (₪${fmtPrice(p.price)})</option>`).join('');
+    sel.innerHTML = products.map(p => `<option value="${esc(p.id)}" data-price="${Number(p.price) || 0}">${esc(p.name)} (₪${fmtPrice(p.price)})</option>`).join('');
     updateManualTotal();
     $('ordModal').hidden = false;
   }
@@ -2079,15 +1156,27 @@ tr:last-child td{border-bottom:none}
   });
 
   // Products
+  // השוואה לקטלוג שבקובץ products.js, כלומר למה שהלקוחות רואים
+  function syncState() {
+    // סדר השדות וערכים ריקים לא נחשבים שינוי
+    const sig = p => JSON.stringify(Object.keys(p).sort().filter(k => p[k] != null && p[k] !== '' && !(k === 'inStock' && p[k] === true)).map(k => [k, p[k]]));
+    const old = new Map(DEFAULT_PRODUCTS.map(p => [p.id, sig(p)]));
+    const changed = products.filter(p => old.get(p.id) !== sig(p)).length;
+    const gone = DEFAULT_PRODUCTS.filter(p => !products.some(x => x.id === p.id)).length;
+    const n = changed + gone, moved = !n && products.some((p, i) => p.id !== DEFAULT_PRODUCTS[i].id);
+    $('syncState').textContent = n || moved ? `${n ? n + ' מוצרים שונים' : 'סדר המוצרים שונה'} מהאתר. הלקוחות עוד לא רואים את זה: הורידו products.js, החליפו את הקובץ באתר, ואז בגיליון: M&N > סנכרון קטלוג מהאתר.` : 'מסונכרן: מה שמופיע כאן זהה למה שהלקוחות רואים.';
+    $('syncState').style.color = n || moved ? '#ffcf70' : '#8fd6a5';
+  }
   function renderProducts() {
+    syncState();
     const grid = $('productsGrid');
     grid.innerHTML = products.map(p => `
       <div class="prod-card" data-pid="${esc(p.id)}">
-        <img class="prod-thumb" src="${p.img || ''}" alt="${esc(p.name)}">
+        <img class="prod-thumb" src="${esc(p.img || '')}" alt="${esc(p.name)}">
         <div class="prod-body">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
             <span class="status ${p.inStock === false ? 'st-out' : 'st-in'}">${p.inStock === false ? 'אזל מהמלאי' : 'במלאי'}</span>
-            <span class="muted">${CAT_LABELS[p.cat] || p.cat}</span>
+            <span class="muted">${esc(CAT_LABELS[p.cat] || p.cat)}</span>
           </div>
           <div class="prod-title">${esc(p.name)}</div>
           <div class="muted">${esc(p.color || '')} • מידות: ${esc((p.sizes || []).join(', '))}</div>
@@ -2141,12 +1230,13 @@ tr:last-child td{border-bottom:none}
       $('pId').value = prod.id;
       $('pName').value = prod.name || '';
       $('pNameEn').value = prod.name_en || '';
-      $('pCat').value = prod.cat || 'long-sleeve';
+      $('pCat').value = prod.cat || 'watches';
       $('pSubWrap').hidden = prod.cat !== 'pants';
       if (prod.cat === 'pants') {
         $('pSub').value = prod.sub === 'sweatpants' ? 'sweatpants' : (prod.jeanLen === 'short' ? 'jeans-short' : 'jeans-long');
       }
       $('pPrice').value = prod.price || '';
+      $('pOld').value = prod.oldPrice || '';
       $('pStock').value = String(prod.inStock !== false);
       $('pColor').value = prod.color || '';
       $('pBadge').value = prod.badge || '';
@@ -2162,7 +1252,7 @@ tr:last-child td{border-bottom:none}
       $('prodModalTitle').textContent = 'הוספת מוצר חדש';
       $('pId').value = '';
       $('pSubWrap').hidden = true;
-      $('pSizes').value = 'S, M, L, XL';
+      $('pSizes').value = 'ONE SIZE';
     }
     $('prodModal').hidden = false;
   }
@@ -2176,7 +1266,7 @@ tr:last-child td{border-bottom:none}
     const cat = $('pCat').value;
     let dept = 'clothing', sub = null, jeanLen = null;
     if (cat === 'hats') dept = 'hats';
-    else if (cat === 'shoes') dept = 'shoes';
+    else if (cat === 'shoes' || cat === 'watches' || cat === 'jewelry') dept = cat;
     else if (cat === 'pants') {
       const sv = $('pSub').value;
       if (sv === 'sweatpants') sub = 'sweatpants';
@@ -2184,30 +1274,40 @@ tr:last-child td{border-bottom:none}
       else { sub = 'jeans'; jeanLen = 'long'; }
     }
     const imgUrl = $('pImgUrl').value.trim();
+    const was = products.find(x => x.id === id) || {}, price = Number($('pPrice').value || 0), oldPrice = Number($('pOld').value || 0);
+    if (!(price > 0)) { toast('צריך מחיר גדול מאפס'); return; }
+    if (oldPrice && oldPrice <= price) { toast('המחיר הקודם צריך להיות גבוה מהמחיר הנוכחי'); return; }
+    // טקסט באנגלית שכבר קיים לא נדרס כשהעברית לא השתנתה
+    const en = (k, v) => was[k] === v && was[k + '_en'] ? was[k + '_en'] : v;
     const obj = {
       id,
       name: $('pName').value.trim(),
       name_en: $('pNameEn').value.trim() || $('pName').value.trim(),
-      dept, cat, sub, jeanLen,
-      price: Number($('pPrice').value || 0),
+      dept, cat, sub: cat === was.cat && cat !== 'pants' ? was.sub ?? null : sub, jeanLen,
+      price,
       inStock: $('pStock').value === 'true',
       color: $('pColor').value.trim(),
-      color_en: $('pColor').value.trim(),
+      color_en: en('color', $('pColor').value.trim()),
       badge: $('pBadge').value.trim() || 'M&N 27',
-      badge_en: $('pBadge').value.trim() || 'M&N 27',
+      badge_en: en('badge', $('pBadge').value.trim() || 'M&N 27'),
       sizes: $('pSizes').value.split(',').map(s => s.trim()).filter(Boolean),
       desc: $('pDesc').value.trim(),
-      desc_en: $('pDesc').value.trim(),
+      desc_en: en('desc', $('pDesc').value.trim()),
       img: imgUrl || pendingImgData || ''
     };
+    if (!obj.sizes.length) obj.sizes = ['ONE SIZE'];
+    if (!obj.img || !/^(images\/|https:\/\/|data:image\/)/.test(obj.img)) { toast('צריך תמונה: קובץ, או כתובת שמתחילה ב-https'); return; }
+    if (oldPrice) obj.oldPrice = oldPrice;
+    // חלון המוצר מציג את תמונת הצבע הראשון
+    if (was.img && was.img !== obj.img && (was.colors || [])[0]) obj.colors = was.colors.map((c, i) => i ? c : { ...c, img: obj.img });
     const idx = products.findIndex(x => x.id === id);
-    if (idx >= 0) products[idx] = Object.assign({}, products[idx], obj);
+    if (idx >= 0) { products[idx] = Object.assign({}, products[idx], obj); if (!oldPrice) delete products[idx].oldPrice; }
     else products.unshift(obj);
 
     if (writeLS(PRODUCTS_KEY, products)) {
       $('prodModal').hidden = true;
       renderAll();
-      toast(idx >= 0 ? 'המוצר עודכן!' : 'המוצר החדש עלה לאתר!');
+      toast(idx >= 0 ? 'המוצר עודכן!' : 'המוצר נשמר בדפדפן הזה. לפרסום לכולם: הורדת products.js');
     }
   });
 
@@ -2224,6 +1324,7 @@ tr:last-child td{border-bottom:none}
       renderAll();
       toast(p.inStock ? 'המוצר חזר למלאי' : 'המוצר סומן כאזל מהמלאי');
     } else if (btn.dataset.pa === 'del') {
+      if (!confirm('למחוק את ' + p.name + '?')) return;
       products = products.filter(x => x.id !== pid);
       writeLS(PRODUCTS_KEY, products);
       renderAll();
@@ -2232,10 +1333,18 @@ tr:last-child td{border-bottom:none}
   });
 
   $('btnResetProducts').addEventListener('click', () => {
-    products = DEFAULT_PRODUCTS.slice();
+    if (!confirm('לבטל את כל השינויים שלא פורסמו ולחזור לקטלוג שבאתר?')) return;
+    products = structuredClone(DEFAULT_PRODUCTS);
     try { localStorage.removeItem(PRODUCTS_KEY); } catch {}
     renderAll();
-    toast('המוצרים אופסו ל-5 השעונים שלך');
+    toast('המוצרים אופסו לקטלוג שבקובץ products.js');
+  });
+  $('btnDlProducts').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob(['const DEFAULT_PRODUCTS = ' + JSON.stringify(products, null, 2) + ';\n'], { type: 'text/javascript' }));
+    const l = document.createElement('a');
+    l.href = url; l.download = 'products.js'; l.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('הקובץ ירד. החליפו איתו את products.js באחסון של האתר');
   });
   $('btnCopyProducts').addEventListener('click', () => {
     copyText('const DEFAULT_PRODUCTS = ' + JSON.stringify(products, null, 2) + ';')
@@ -2243,16 +1352,17 @@ tr:last-child td{border-bottom:none}
   });
 
   // Settings & Backup
-  $('settingsForm').addEventListener('submit', e => {
+  $('settingsForm').addEventListener('submit', async e => {
     e.preventDefault();
+    const np = $('setPass').value;
+    if (np && np.length < 8) { toast('הסיסמה צריכה להיות באורך 8 תווים לפחות'); return; }
+    if (np) { await setPassword(np); $('setPass').value = ''; }
     settings.adminEmail = $('setEmail').value.trim() || 'msnhelpcontact@gmail.com';
-    settings.whatsapp = $('setWa').value.replace(/\D/g, '');
-    settings.password = $('setPass').value.trim() || 'mn2027';
     writeLS(SETTINGS_KEY, settings);
     toast('ההגדרות נשמרו בהצלחה');
   });
   $('btnExportJson').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify({ settings, products, orders, questions, cancels }, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ settings: { adminEmail: settings.adminEmail }, products, orders, questions, cancels }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = 'mn_admin_backup.json';
@@ -2266,9 +1376,9 @@ tr:last-child td{border-bottom:none}
     r.onload = () => {
       try {
         const d = JSON.parse(r.result);
-        if (d.settings) { settings = d.settings; writeLS(SETTINGS_KEY, settings); }
-        if (Array.isArray(d.products) && d.products.length) { products = d.products; writeLS(PRODUCTS_KEY, products); }
-        if (Array.isArray(d.orders)) { orders = d.orders; writeLS(ORDERS_KEY, orders); }
+        if (d.settings && typeof d.settings.adminEmail === 'string') { settings.adminEmail = d.settings.adminEmail; writeLS(SETTINGS_KEY, settings); }
+        if (Array.isArray(d.products) && d.products.length && d.products.every(p => p && /^[\w-]{1,60}$/.test(p.id) && typeof p.name === 'string' && p.price > 0)) { products = d.products; writeLS(PRODUCTS_KEY, products); }
+        if (Array.isArray(d.orders) && confirm('להחליף את ההזמנות ששמורות כאן בהזמנות מהגיבוי?')) { orders = d.orders; writeLS(ORDERS_KEY, orders); }
         if (Array.isArray(d.questions)) { questions = d.questions; writeLS(QUESTIONS_KEY, questions); }
         if (Array.isArray(d.cancels)) { cancels = d.cancels; writeLS(CANCELS_KEY, cancels); }
         renderAll();
@@ -2280,7 +1390,7 @@ tr:last-child td{border-bottom:none}
   $('btnExportCsv').addEventListener('click', () => {
     const rows = [['ID','Customer','Phone','Address','Total','Status','Date']];
     orders.forEach(o => rows.push([o.id, o.customer, o.phone, o.address, o.total, o.status, o.createdAt]));
-    const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(',')).join('\n');
+    const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g,'""')}"`).join(',')).join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     a.download = 'mn_orders.csv';
@@ -2288,6 +1398,7 @@ tr:last-child td{border-bottom:none}
     toast('קובץ CSV הורד');
   });
   $('btnLoadDemo').addEventListener('click', () => {
+    if ((orders.length || questions.length) && !confirm('נתוני ההדגמה יחליפו את ההזמנות והשאלות ששמורות כאן. להמשיך?')) return;
     const now = Date.now();
     orders = [
       { id:'MN-104821', customer:'איתן לוי', phone:'052-4198201', address:'דיזנגוף 88, תל אביב', items:[{id:'wt-longlux-iced',name:'שעון שלד משובץ LONGLUX 8057ZK',cat:'watches',size:'40 מ״מ',qty:1,price:269.9}], total:399, note:'שולם בביט', status:'completed', createdAt:new Date(now-86400000*2).toISOString() },
@@ -2304,6 +1415,7 @@ tr:last-child td{border-bottom:none}
     toast('נטענו נתוני הדגמה לצפייה בדשבורד');
   });
   $('btnClearDemo').addEventListener('click', () => {
+    if (!confirm('למחוק את כל ההזמנות והשאלות ששמורות כאן?')) return;
     orders = []; questions = []; cancels = [];
     writeLS(ORDERS_KEY, orders);
     writeLS(QUESTIONS_KEY, questions);
