@@ -1008,7 +1008,7 @@ try { ['mn_products_v51', 'mn_streetwear_cart_v4'].forEach(k => { const v = loca
     questions.unshift({
       id: 'Q-' + String(Date.now()).slice(-6),
       text: 'האם צמיד הטניס תלתן מתאים להיקף יד בינוני?',
-      botReply: 'השאלה שלך נשמרה והועברה לצוות M&N! בינתיים אפשר לבחור שאלה מהירה כאן למטה — ובכללי, כל הזמנה מגיעה עד 14 יום (לרוב הרבה פחות).',
+      botReply: 'השאלה שלך נשמרה והועברה לצוות M&N! בינתיים אפשר לבחור שאלה מהירה כאן למטה — ובכללי, כל הזמנה מגיעה עד 21 יום.',
       lang: 'he', status: 'new', adminReply: '', createdAt: new Date().toISOString()
     });
     writeLS(QUESTIONS_KEY, questions);
@@ -1407,7 +1407,7 @@ try { ['mn_products_v51', 'mn_streetwear_cart_v4'].forEach(k => { const v = loca
     ];
     questions = [
       { id:'Q-902114', text:'האם יש משלוח לנקודת איסוף בקריות?', botReply:'אנחנו שולחים לכל רחבי הארץ — צפון, מרכז ודרום — עד הבית או לנקודת איסוף לבחירתכם.', lang:'he', status:'new', adminReply:'', createdAt:new Date(now-3600000*2).toISOString() },
-      { id:'Q-902088', text:'מתי חוזר הבומבר במידה M למלאי?', botReply:'השאלה שלך נשמרה והועברה לצוות M&N! בינתיים אפשר לבחור שאלה מהירה כאן למטה — ובכללי, כל הזמנה מגיעה עד 14 יום (לרוב הרבה פחות).', lang:'he', status:'new', adminReply:'', createdAt:new Date(now-3600000*5).toISOString() }
+      { id:'Q-902088', text:'מתי חוזר הבומבר במידה M למלאי?', botReply:'השאלה שלך נשמרה והועברה לצוות M&N! בינתיים אפשר לבחור שאלה מהירה כאן למטה — ובכללי, כל הזמנה מגיעה עד 21 יום.', lang:'he', status:'new', adminReply:'', createdAt:new Date(now-3600000*5).toISOString() }
     ];
     writeLS(ORDERS_KEY, orders);
     writeLS(QUESTIONS_KEY, questions);

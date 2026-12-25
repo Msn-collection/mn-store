@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+.env*
+*.zip
+mn_admin_backup*.json
+mn_orders*.csv
+aliexpress-links.txt

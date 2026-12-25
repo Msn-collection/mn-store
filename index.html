@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self'; font-src 'self' data:; connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self' mailto:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="mn-version" content="v64">
+<meta name="mn-version" content="v67">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M&amp;N | קולקציית החורף</title>
 <meta name="description" content="M&amp;N – שעונים, תכשיטים וכובעים בסטייל מחו״ל. משלוחים לכל הארץ, החלפות והחזרות עד 14 יום.">
@@ -1128,103 +1128,6 @@ body.a11y-hc .topbar,body.a11y-hc .hero,body.a11y-hc .story,body.a11y-hc div#sho
 }
 
 
-/* 2x2 Luxury Puzzle Category Hub & Dedicated Category Page (v38) */
-.cat-hub-sec{
-  max-width:980px;
-  margin:0 auto;
-  padding:18px 0 8px;
-}
-.cat-hub-head{
-  text-align:center;
-  margin:0 0 18px;
-}
-.cat-hub-title{
-  display:inline-flex;
-  align-items:center;
-  gap:14px;
-  font-size:clamp(1.35rem,3.6vw,2rem);
-  font-weight:800;
-  color:#fff;
-  margin:0;
-}
-.cat-hub-title::before,.cat-hub-title::after{
-  content:"";
-  display:inline-block;
-  width:28px;
-  height:1.5px;
-  background:linear-gradient(90deg,transparent,#d99bb0,transparent);
-}
-.cat-hub-sub{
-  margin:6px 0 0;
-  font-size:.9rem;
-  color:#c8bcc2;
-}
-.cat-puzzle{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:4px;
-  background:#ffffff;
-  border-radius:14px;
-  overflow:hidden;
-  padding:0;
-  box-shadow:0 18px 46px rgba(0,0,0,.65);
-}
-.cat-tile{
-  position:relative;
-  aspect-ratio:1/1;
-  overflow:hidden;
-  background:#050506;
-  border:0;
-  padding:0;
-  cursor:pointer;
-  display:block;
-  text-align:center;
-}
-.cat-tile img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-  transition:transform .42s ease, filter .32s ease;
-  filter:brightness(.82);
-}
-.cat-tile::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.44) 48%, rgba(0,0,0,.58) 100%);
-  pointer-events:none;
-}
-.cat-tile:hover img,.cat-tile:active img{
-  transform:scale(1.06);
-  filter:brightness(.94);
-}
-.cat-tile-lbl{
-  position:absolute;
-  inset:0;
-  z-index:2;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  padding:12px;
-  pointer-events:none;
-}
-.cat-tile-name{
-  color:rgba(232,226,229,.88);
-  font-size:clamp(1.22rem,4.2vw,1.8rem);
-  font-weight:700;
-  letter-spacing:.4px;
-  text-shadow:0 2px 12px rgba(0,0,0,.78);
-}
-.cat-tile-cnt{
-  color:rgba(217,155,176,.85);
-  font-size:.76rem;
-  font-weight:600;
-  letter-spacing:.2px;
-  text-shadow:0 2px 8px rgba(0,0,0,.75);
-}
 .cat-page-bar{
   display:flex;
   align-items:center;
@@ -1332,26 +1235,8 @@ html[dir=ltr] .hero-media img{-webkit-mask-image:linear-gradient(to right,transp
 .trust-strip{background:#08080a!important;border:0!important;box-shadow:none!important;padding:26px 4vw 0;gap:24px}
 .trust-item{border:0!important;padding:0;display:block}
 .cat-hub-sec,.picks-row{max-width:none}
-.cat-hub-sec{padding:0}
 .cat-hub-head,.picks-head{text-align:start;margin-bottom:26px}
 .cat-hub-title,.picks-head h2,.how h2,.faq-head h2,.sets h2{font-size:clamp(1.9rem,3.6vw,3.2rem);font-weight:800;line-height:1.05;color:#fff}
-.cat-hub-title::before,.cat-hub-title::after{display:none}
-.cat-puzzle{grid-template-columns:7fr 5fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;background:none;border-radius:0;box-shadow:none;height:min(58vw,860px)}
-.cat-tile{aspect-ratio:auto;min-height:0}
-.cat-tile[data-hub=watches]{grid-row:1/3;grid-column:1;order:-1}
-.cat-puzzle{grid-template-rows:repeat(6,minmax(0,1fr))}
-.cat-tile[data-hub=watches]{grid-row:1/7}
-.cat-tile[data-hub=jewelry]{grid-column:2;grid-row:1/3}
-.cat-tile[data-hub=hats]{grid-column:2;grid-row:3/5}
-.cat-tile[data-hub=deals]{grid-column:2;grid-row:5/7}
-.cat-tile img{filter:none}
-.cat-tile:not([data-hub=watches])::after{background:linear-gradient(to top,rgba(0,0,0,.92),rgba(0,0,0,.55) 26%,transparent 60%)}
-.cat-tile[data-hub=hats] img{object-position:50% 58%}
-.cat-tile:hover img,.cat-tile:active img{filter:none;transform:scale(1.03)}
-.cat-tile::after{background:linear-gradient(to top,rgba(0,0,0,.72),transparent 46%)}
-.cat-tile-lbl{flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:12px;padding:20px 22px}
-.cat-tile-name{color:#fff;font-size:clamp(1.3rem,2.2vw,2rem);line-height:1.1;letter-spacing:-.01em}
-.cat-tile-cnt{color:#ddd5d8;font-size:.92rem;font-weight:400;padding-bottom:2px}
 .spot{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-top:clamp(72px,10vw,150px)}
 .spot[hidden]{display:none}
 .spot-main,.spot-close{overflow:hidden;background:#050506}
@@ -1419,11 +1304,6 @@ body:not(.a11y-hc) header .notif-btn{background:rgba(255,255,255,.08)!important;
   .hero-copy{max-width:none;padding:0 5vw 20px;margin-top:-34px;order:2}
   .hero-copy p{margin-bottom:20px}
   .trust-strip{padding:20px 5vw 0;gap:14px;grid-template-columns:1fr}
-  .cat-puzzle{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:none;gap:8px}
-  .cat-tile[data-hub]{grid-column:auto;grid-row:auto;aspect-ratio:1/1}
-  .cat-tile[data-hub=watches]{grid-column:1/3;aspect-ratio:5/4}
-  .cat-tile[data-hub=deals]{grid-column:1/3;aspect-ratio:2/1}
-  .cat-tile-lbl{padding:14px;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px}
   .spot{grid-template-columns:1fr;margin-inline:-4vw}
   .spot-copy{padding:14px 5vw 20px}
   .spot-close{min-height:0;aspect-ratio:4/3}
@@ -1483,13 +1363,6 @@ h2,h3{text-wrap:balance}
 /* קטגוריות: מקצה לקצה */
 div#shop{max-width:none!important;padding-inline:0!important}
 .cat-hub-head,.picks,.shop-head,#grid,#catPageBar,#catSubPills{padding-inline:4vw}
-.cat-puzzle{height:clamp(560px,64vw,1080px);gap:6px}
-.cat-tile{border-radius:0!important}
-.cat-tile-name{font-family:var(--display);font-size:clamp(2.6rem,4.4vw,4.8rem);line-height:.8;letter-spacing:0}
-.cat-tile[data-hub=watches] .cat-tile-name{font-size:clamp(4rem,9vw,9.6rem)}
-.cat-tile-lbl{padding:26px 4vw 24px;align-items:baseline}
-.cat-tile:not([data-hub=watches]) .cat-tile-lbl{padding-inline:28px}
-.cat-tile img{transition:transform 1.1s var(--out)!important}
 /* לוח השעון */
 .dial{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;min-height:min(100svh,1000px);margin-top:clamp(90px,11vw,170px);background:#040405;overflow:hidden}
 .dial[hidden]{display:none}
@@ -1570,11 +1443,6 @@ html[dir=ltr] .macro-nav svg{transform:scaleX(-1)}
   .hero-media{width:100%;max-height:none;height:min(58svh,112vw);aspect-ratio:auto}
   .hero-copy{max-width:none;padding:0 5vw 26px;margin-top:-64px}
   .hero-copy h1{font-size:clamp(5rem,26vw,7.6rem)!important;margin-bottom:20px}
-  .cat-puzzle{height:auto;gap:4px}
-  .cat-tile[data-hub=watches]{aspect-ratio:4/5}
-  .cat-tile[data-hub=watches] .cat-tile-name{font-size:6rem}
-  .cat-tile-name{font-size:2.9rem}
-  .cat-tile-lbl,.cat-tile:not([data-hub=watches]) .cat-tile-lbl{padding:14px 5vw;gap:8px}
   .dial{display:flex;flex-direction:column;align-items:stretch;min-height:0}
   .dial-stage{position:relative;width:100%;aspect-ratio:1/1.05}
   .dial-stage::after,html[dir=ltr] .dial-stage::after{background:linear-gradient(to top,#040405,transparent 34%)}
@@ -1595,24 +1463,21 @@ html[dir=ltr] .macro-nav svg{transform:scaleX(-1)}
   .pd-views{padding-inline:4vw!important}
   .pd-info{padding:18px 5vw 30px}
 }
-.cat-tile-lbl{align-items:flex-end!important;align-content:flex-end}
-.cat-tile-cnt{padding-bottom:0}
-.hero-copy h1{font-size:clamp(5rem,10.4vw,11.6rem)!important}
+.hero-copy h1{font-size:clamp(3.8rem,7.6vw,8.4rem)!important}
 #pdDlg{width:min(1280px,96vw,calc((94dvh - 150px)*1.74))!important}
 .a11y-fab{inset-inline:auto!important;left:18px!important;right:auto!important;bottom:76px!important}
 @media(max-width:1000px){#pdDlg{width:96vw!important}}
 @media(max-width:760px){
-  .hero-copy h1{font-size:clamp(4.6rem,26vw,7.6rem)!important}
+  html[dir=ltr] .topbar span:last-child{display:none}
+  .hero-copy h1{font-size:clamp(3.4rem,18.5vw,5.6rem)!important}
   .story{grid-template-columns:1fr!important}
   .story-photo{aspect-ratio:1/1;height:auto!important}
-  .cat-tile-lbl{align-items:flex-start!important;justify-content:flex-end}
   #pdDlg{width:100vw!important}
 }
 .hero-copy{z-index:1}
 .a11y-fab{left:auto!important;right:auto!important;inset-inline:auto 18px!important}
 html[lang=en] .hero-copy h1{font-size:clamp(4rem,8.6vw,9.6rem)!important;max-width:5em}
 #pdDlg{width:min(1280px,96vw,calc((94dvh - 190px)*1.74))!important}
-@media(min-width:761px){.cat-puzzle{height:min(64vw,calc(100svh - 62px),1080px);min-height:560px}}
 @media(max-width:1000px){#pdDlg{width:96vw!important}}
 @media(max-width:760px){
   html[lang=en] .hero-copy h1{font-size:clamp(3.8rem,19vw,5.6rem)!important}
@@ -1695,6 +1560,164 @@ html[dir=ltr] .hero-vid{-webkit-mask-image:linear-gradient(to right,transparent,
 .hero-media{-webkit-mask-image:linear-gradient(to left,transparent,#000 42%);mask-image:linear-gradient(to left,transparent,#000 42%)}
 html[dir=ltr] .hero-media{-webkit-mask-image:linear-gradient(to right,transparent,#000 42%);mask-image:linear-gradient(to right,transparent,#000 42%)}
 @media(max-width:760px){.hero-media,html[dir=ltr] .hero-media{-webkit-mask-image:linear-gradient(to top,transparent,#000 30%);mask-image:linear-gradient(to top,transparent,#000 30%)}}
+
+/* ===== v66: phone and desktop each get their own layout ===== */
+.cat-puzzle{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-inline:4vw;max-width:1500px;margin:0 auto}
+.cat-tile{display:block;background:none;border:0;padding:0;cursor:pointer;text-align:center;color:#fff}
+.cat-tile-ph{display:block;aspect-ratio:1/1;overflow:hidden;background:#0b0b0d}
+.cat-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.1s var(--out)}
+.cat-tile-lbl{display:block;padding:18px 0 0}
+.cat-tile-name{display:block;font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,3.4vw,3.6rem);line-height:.9}
+.cat-tile-cnt{display:block;margin-top:7px;color:#b8aeb2;font-size:.95rem}
+.cat-tile:active .cat-tile-ph{transform:scale(.98)}
+.cat-tile-ph{transition:transform .16s var(--out)}
+@media(hover:hover){.cat-tile:hover img{transform:scale(1.04)}.cat-tile:hover .cat-tile-name{color:#d99bb0}}
+.cat-hub-head,.picks-head{text-align:center}
+.cat-hub-title{display:block;color:#fff;margin:0}
+.cat-all{display:flex;justify-content:center;padding:34px 4vw 0}
+.cat-nav{display:flex;justify-content:center;gap:34px;padding:0 4vw;margin:0 0 26px;border-bottom:1px solid rgba(255,255,255,.16)}
+.cat-nav button{background:none;border:0;color:#b8aeb2;font:500 1.08rem/1 Heebo,sans-serif;min-height:48px;padding:0 2px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.cat-nav button[aria-pressed=true]{color:#fff;font-weight:700;border-bottom-color:#d99bb0}
+.shop-head{justify-content:space-between}
+#catSubPills{justify-content:center}
+.shop-meta{flex-wrap:nowrap}.count-lbl{white-space:nowrap}
+.turn-item{color:#fff;background:none;border:0;padding:10px 0;min-height:44px;font:500 1.1rem/1.3 Heebo,sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;cursor:pointer}
+.turn-item .spot-price{font-size:inherit;font-weight:700;margin-inline-start:8px;display:inline-block}
+.cart-ico{display:none}
+@media(min-width:761px){.turn{margin-top:clamp(64px,7vw,110px)}.picks-row{max-width:1240px;gap:44px 16px}
+  #grid:not(.cat-hidden){display:flex;flex-wrap:wrap;justify-content:center;gap:48px 16px}#grid .card{flex:0 0 calc((100% - 32px)/3)}#grid .empty-state{flex:1 0 100%}}
+@media(min-width:1000px){#grid .card{flex-basis:calc((100% - 48px)/4)}}
+div#shop:has(#catNav:not(.cat-hidden)){padding-top:26px!important}
+@media(max-width:760px){
+  header{display:grid!important;grid-template-columns:1fr auto 1fr;gap:6px;padding:9px 4vw!important}
+  header .logo{position:static;transform:none;grid-column:2}
+  .hdr-start,.hdr-end{width:auto!important;gap:6px!important}
+  .hdr-start{justify-self:start}.hdr-end{justify-self:end}
+  #langBtn{position:static;transform:none}
+  header .burger,header .icon-btn,header .notif-btn,header .lang-pill,header .cart-btn{position:relative;width:38px!important;height:38px!important;min-width:0!important;min-height:0!important;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border-radius:8px!important;border:1px solid rgba(255,255,255,.2)!important;background:#141215!important;color:#fff!important;font-size:.82rem}
+  header .notif-btn svg,header .icon-btn svg{width:18px;height:18px}
+  html .notif-btn [data-i18n=notifLabel],header .cart-btn [data-i18n=cart]{display:block!important;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .cart-ico{display:block}
+  header .cart-btn .cart-count{position:absolute;top:-6px;inset-inline-end:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;display:grid;place-items:center;background:#d99bb0!important;color:#0a0a0a!important;font-size:.72rem;font-weight:700;line-height:1}
+  .topbar{justify-content:center}
+  .topbar [data-i18n=bar3]{display:none}
+
+  .hero-copy{text-align:center;align-items:center;padding-bottom:30px}
+  .hero-copy h1{margin-inline:auto}
+  .hero-actions{justify-content:center}
+  .trust-strip{grid-template-columns:repeat(3,1fr)!important;gap:0!important;padding:22px 3vw 0!important}
+  .trust-item{padding:0 8px!important;border:0!important;text-align:center;display:block}
+  .trust-item+.trust-item{border-inline-start:1px solid rgba(255,255,255,.16)!important}
+  .trust-item strong{font-size:.86rem}
+  .trust-item span{font-size:.76rem;line-height:1.35;margin-top:4px}
+
+  div#shop{padding-top:60px!important}
+  .cat-hub-head,.picks-head{margin-bottom:20px}
+  .cat-hub-title,.picks-head h2,.how h2,.faq-head h2,.macro h2,.story-copy h2,.ask h2{font-size:3.3rem!important;text-align:center}
+  .cat-puzzle{grid-template-columns:1fr 1fr;gap:22px 10px}
+  .cat-tile-lbl{padding-top:11px}
+  .cat-tile-name{font-size:2.1rem}
+  .cat-tile-cnt{margin-top:4px;font-size:.86rem}
+  .cat-all{padding-top:26px}
+
+  .turn{margin-top:64px}
+  .turn-stage{height:84vw!important;max-height:52vh!important}
+  .turn-copy{text-align:center;padding:0 5vw 34px!important}
+  .turn-copy h2{font-size:4rem;margin-bottom:10px}
+  .turn-hint{margin-bottom:8px;font-size:1rem}
+  .spot-buy{flex-direction:column;gap:8px}
+  .turn-note{margin-top:16px;font-size:.8rem}
+
+  .picks{margin-top:56px}
+  .picks-row{display:grid;grid-template-columns:1fr 1fr;gap:26px 10px;overflow:visible;margin:0;padding:0}
+  #grid:not(.cat-hidden){display:flex;flex-wrap:wrap;justify-content:center;gap:28px 10px}
+  #grid .card{flex:0 0 calc(50% - 5px)}
+  #grid .empty-state{flex:1 0 100%}
+  #grid .card,.picks-row .card{display:flex;flex-direction:column;justify-content:flex-start;text-align:center;min-width:0}
+  .card .ph{width:100%;flex:none}
+  .card-body{flex:1;width:100%;padding-top:10px;align-items:center}
+  .card-title{font-size:.98rem;line-height:1.3;text-wrap:balance}
+  .card-foot{margin-top:auto;padding-top:6px;justify-content:center;width:100%}
+  .card-price{flex-wrap:wrap;justify-content:center}
+  .card-sizes{display:none}
+  .card .badge{top:10px;inset-inline:8px;max-width:none;text-align:center;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .v3-tag{inset-block:auto 8px!important;inset-inline:auto 8px!important;font-size:.72rem;padding:3px 7px}
+  .card .ph{position:relative}
+
+  .cat-nav{gap:0;justify-content:space-between;margin-bottom:20px}
+  .cat-nav button{font-size:.98rem;padding:0 4px}
+  .shop-head:not(.cat-hidden){display:grid!important;grid-template-columns:1fr;justify-items:center;gap:10px;margin-bottom:18px!important;text-align:center}
+  .shop-head h2{font-size:3.3rem!important}
+  .shop-meta{display:flex;justify-content:center;gap:14px}
+  .shop-meta .sort-select{width:auto;min-width:180px}
+  #catPageBar{justify-content:center}
+
+  .macro{margin-top:72px}
+  .macro-head{display:block;text-align:center;padding-bottom:20px}
+  .macro-sub{margin:10px auto 0;font-size:1rem}
+  .macro-row{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;overflow:visible;padding-inline:4vw}
+  .macro-item,.macro-item:nth-child(even){min-width:0}
+  .macro-cap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+  .macro-item{position:relative}
+  .macro-end{grid-column:1/-1;font-size:1.1rem;padding:20px 0 0}
+
+  .how{text-align:center;padding-top:76px}
+  .how span{margin-inline:auto}
+  .story-copy p{text-align:center}
+  .story-copy{align-items:center}
+  .faq-head{text-align:center}
+  .faq-item summary{display:flex!important;justify-content:space-between!important;gap:14px}
+  .faq-item summary>span:first-child{flex:1}
+  .pay-note{width:100%}
+  footer{text-align:center}
+  footer *{justify-content:center;text-align:center;margin-inline:auto}
+  .ask{align-items:center;text-align:center;padding-top:76px}
+  .ask-links{justify-content:center;flex-direction:column}
+}
+@media(max-width:350px){
+  .topbar{font-size:.64rem!important;gap:6px!important}
+  header .burger,header .icon-btn,header .notif-btn,header .lang-pill,header .cart-btn{width:33px!important;height:33px!important}
+  .hdr-start,.hdr-end{gap:4px!important}
+  .cat-nav button{font-size:.88rem;padding:0 2px}
+}
+
+/* v67: המומלצים בשורה אחת שגוללים, מילה ורודה בכותרת */
+.hero-copy h1 .hot{color:#d99bb0}
+#askTitle{color:#d99bb0}
+/* קווים ורודים זוהרים בין ריבועי הקולקציות */
+.cat-puzzle{gap:0}
+.cat-puzzle .cat-tile{position:relative;padding:10px}
+.cat-puzzle .cat-tile:not(:last-child)::after,.cat-puzzle .cat-tile:nth-child(-n+2)::before{content:"";position:absolute;background:#000;border-radius:3px;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 10px rgba(255,255,255,.55),0 0 22px rgba(255,255,255,.25)}
+.cat-puzzle .cat-tile:not(:last-child)::after{top:0;bottom:0;inset-inline-end:-1.5px;width:3px}
+.cat-puzzle .cat-tile:nth-child(-n+2)::before{display:none}
+@media(max-width:760px){
+  .cat-puzzle{gap:0}
+  .cat-puzzle .cat-tile{padding:10px 8px 14px}
+  .cat-puzzle .cat-tile:nth-child(even)::after{display:none}
+  .cat-puzzle .cat-tile:nth-child(-n+2)::before{display:block;left:0;right:0;bottom:-1.5px;height:3px}
+  .cat-puzzle .cat-tile:nth-child(n+3){padding-top:18px}
+}
+@media(min-width:761px){html[dir=rtl] .hero-copy{padding-right:8px}}
+#picks .picks-row{display:flex;flex-wrap:nowrap;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;max-width:none;margin:0 -4vw;padding:4px 4vw 14px;scroll-padding-inline:4vw;scrollbar-width:none;overscroll-behavior-x:contain}
+#picks .picks-row::-webkit-scrollbar{display:none}
+#picks .picks-row .card{flex:0 0 clamp(230px,23vw,340px);scroll-snap-align:start}
+.picks-end{flex:0 0 clamp(200px,20vw,300px);align-self:stretch;display:grid;place-items:center;padding:24px;text-align:center;scroll-snap-align:end;color:#fff;font-size:1.35rem;font-weight:700;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px;border:1px solid rgba(255,255,255,.18)}
+.picks-end:hover{color:#d99bb0;border-color:#d99bb0}
+.picks-nav{justify-content:center;margin-top:18px}
+@media(max-width:760px){
+  #picks .picks-row{gap:10px}
+  #picks .picks-row .card{flex:0 0 62vw}
+  .picks-end{flex-basis:52vw;font-size:1.15rem}
+}
+/* טלפון וחלון צר: הפתיחה מיושרת לימין ולא לאמצע */
+@media(max-width:760px){
+  html[dir=rtl] .hero-copy{align-items:flex-start;align-self:stretch;width:100%;max-width:none;text-align:right;padding-right:16px}
+  html[dir=rtl] .hero-copy h1{margin-inline:0}
+  html[dir=rtl] .hero-actions{justify-content:flex-start}
+}
+/* מסגרת שחורה סביב הקולקציות, באותו סגנון של הקווים */
+.cat-puzzle{position:relative;padding:0!important;margin-inline:max(4vw,calc((100% - 1500px)/2));max-width:none}
+.cat-puzzle::after{content:"";position:absolute;inset:0;border:3px solid #000;border-radius:4px;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 10px rgba(255,255,255,.55),0 0 22px rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 10px rgba(255,255,255,.35)}
 </style>
 </head>
 <body>
@@ -1736,6 +1759,7 @@ html[dir=ltr] .hero-media{-webkit-mask-image:linear-gradient(to right,transparen
   <div class="hdr-end">
     <button type="button" id="langBtn" class="lang-pill" aria-describedby="langHint">EN</button>
     <button type="button" id="cartBtn" class="cart-btn">
+      <svg class="cart-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M8.5 8V7a3.5 3.5 0 0 1 7 0v1"/></svg>
       <span data-i18n="cart">סל</span>
       <span id="cartCount" class="cart-count">0</span>
     </button>
@@ -1746,7 +1770,7 @@ html[dir=ltr] .hero-media{-webkit-mask-image:linear-gradient(to right,transparen
 <main>
 <section id="top" class="hero">
   <div class="hero-copy">
-    <h1 data-i18n="heroTitle">הקולקציה הכי חמה שלנו נחתה</h1>
+    <h1 data-i18n="heroTitle">הקולקציה הכי <span class="hot">חמה</span> שלנו נחתה</h1>
     <p data-i18n="heroSub">תכשיטים, כובעים ושעונים<br>רוצים להיות הכי בולטים בחבורה?</p>
     <div class="hero-actions">
       <a class="btn btn-light" href="#shop" data-i18n="heroCta">לקולקציה</a>
@@ -1765,7 +1789,7 @@ html[dir=ltr] .hero-media{-webkit-mask-image:linear-gradient(to right,transparen
   <div class="trust-item">
     <div>
       <strong data-i18n="t1t">משלוח מהיר לכל הארץ</strong>
-      <span data-i18n="t1s">עד 14 יום • מעקב אישי</span>
+      <span data-i18n="t1s">עד 21 יום • מעקב אישי</span>
     </div>
   </div>
   <div class="trust-item">
@@ -1806,23 +1830,24 @@ html[dir=ltr] .hero-media{-webkit-mask-image:linear-gradient(to right,transparen
       <h2 class="cat-hub-title" id="catHubTitle">הקולקציות שלנו</h2>
     </div>
     <div class="cat-puzzle">
-      <button type="button" class="cat-tile" data-hub="hats">
-        <img loading="lazy" decoding="async" src="images/cat_tile_hats_f22f78.webp" srcset="images/cat_tile_hats_f22f78-s.webp 720w, images/cat_tile_hats_f22f78.webp 1400w" sizes="(max-width:760px) 100vw, 42vw" alt="כובעים">
-        <span class="cat-tile-lbl"><span class="cat-tile-name">כובעים</span><span class="cat-tile-cnt" data-cnt="hats"></span></span>
-      </button>
       <button type="button" class="cat-tile" data-hub="watches">
-        <img loading="lazy" decoding="async" src="images/cat_tile_watches_fee6d8.webp" srcset="images/cat_tile_watches_fee6d8-s.webp 720w, images/cat_tile_watches_fee6d8.webp 1400w" sizes="(max-width:760px) 100vw, 58vw" alt="שעונים">
+        <span class="cat-tile-ph"><img loading="lazy" decoding="async" src="images/cat_tile_watches_fee6d8.webp" srcset="images/cat_tile_watches_fee6d8-s.webp 720w, images/cat_tile_watches_fee6d8.webp 1400w" sizes="(max-width:760px) 46vw, 23vw" alt=""></span>
         <span class="cat-tile-lbl"><span class="cat-tile-name">שעונים</span><span class="cat-tile-cnt" data-cnt="watches"></span></span>
       </button>
       <button type="button" class="cat-tile" data-hub="jewelry">
-        <img loading="lazy" decoding="async" src="images/cat_tile_jewelry_e9fcb7.webp" srcset="images/cat_tile_jewelry_e9fcb7-s.webp 720w, images/cat_tile_jewelry_e9fcb7.webp 1400w" sizes="(max-width:760px) 100vw, 42vw" alt="תכשיטים">
+        <span class="cat-tile-ph"><img loading="lazy" decoding="async" src="images/cat_tile_jewelry_e9fcb7.webp" srcset="images/cat_tile_jewelry_e9fcb7-s.webp 720w, images/cat_tile_jewelry_e9fcb7.webp 1400w" sizes="(max-width:760px) 46vw, 23vw" alt=""></span>
         <span class="cat-tile-lbl"><span class="cat-tile-name">תכשיטים</span><span class="cat-tile-cnt" data-cnt="jewelry"></span></span>
       </button>
+      <button type="button" class="cat-tile" data-hub="hats">
+        <span class="cat-tile-ph"><img loading="lazy" decoding="async" src="images/cat_tile_hats_f22f78.webp" srcset="images/cat_tile_hats_f22f78-s.webp 720w, images/cat_tile_hats_f22f78.webp 1400w" sizes="(max-width:760px) 46vw, 23vw" alt=""></span>
+        <span class="cat-tile-lbl"><span class="cat-tile-name">כובעים</span><span class="cat-tile-cnt" data-cnt="hats"></span></span>
+      </button>
       <button type="button" class="cat-tile" data-hub="deals">
-        <img loading="lazy" decoding="async" src="images/cat_tile_deals_d1737a.webp" srcset="images/cat_tile_deals_d1737a-s.webp 720w, images/cat_tile_deals_d1737a.webp 1400w" sizes="(max-width:760px) 100vw, 42vw" alt="מבצעים">
+        <span class="cat-tile-ph"><img loading="lazy" decoding="async" src="images/cat_tile_deals_d1737a.webp" srcset="images/cat_tile_deals_d1737a-s.webp 720w, images/cat_tile_deals_d1737a.webp 1400w" sizes="(max-width:760px) 46vw, 23vw" alt=""></span>
         <span class="cat-tile-lbl"><span class="cat-tile-name">מבצעים</span><span class="cat-tile-cnt" data-cnt="deals"></span></span>
       </button>
     </div>
+    <div class="cat-all"><button type="button" class="btn btn-light" data-all data-i18n="allBtn">לכל המוצרים</button></div>
   </section>
 
   <section id="turn" class="turn home-only" aria-labelledby="turnTitle">
@@ -1830,20 +1855,25 @@ html[dir=ltr] .hero-media{-webkit-mask-image:linear-gradient(to right,transparen
     <div class="turn-copy">
       <h2 id="turnTitle" data-i18n="turnTitle">סובבו אותם</h2>
       <p class="turn-hint" data-i18n="turnHint">גררו את המוצר כדי לראות אותו מכל צד.</p>
-      <div class="spot-buy"><span id="turnPrice" class="spot-price"></span><button type="button" id="turnBtn" class="btn btn-light" data-i18n="spotBtn">לפרטים והזמנה</button></div>
+      <div class="spot-buy"><button type="button" id="turnItem" class="turn-item"><span id="turnName"></span><span id="turnPrice" class="spot-price"></span></button><button type="button" id="turnBtn" class="btn btn-light" data-all data-i18n="tryBtn">נסו בעצמכם!</button></div>
       <p class="turn-note" data-i18n="v3Note">הדמיית תלת־ממד. המראה המדויק מופיע בתמונות המוצר.</p>
     </div>
   </section>
 
 
   <section id="picks" class="picks" aria-labelledby="picksTitle">
-    <div class="picks-head"><h2 id="picksTitle" data-i18n="picksTitle">המומלצים שלנו</h2></div>
+    <div class="picks-head"><h2 id="picksTitle" data-i18n="picksTitle">המומלצים שלנו</h2>
+      <div class="macro-nav picks-nav">
+        <button type="button" id="picksPrev" aria-label="לפריטים הקודמים"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button type="button" id="picksNext" aria-label="לפריטים הבאים"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      </div></div>
     <div id="picksRow" class="picks-row"></div>
   </section>
 
   <div id="catPageBar" class="cat-page-bar cat-hidden">
     <button type="button" id="catBackBtn" class="cat-back-btn">→ חזרה לקולקציות</button>
   </div>
+  <div id="catNav" class="cat-nav cat-hidden" role="group" aria-label="קטגוריות"></div>
   <div id="catSubPills" class="subtabs cat-hidden" role="group" aria-label="תתי קטגוריות"></div>
 
   <div id="grid" aria-live="polite"></div>
@@ -1867,7 +1897,7 @@ html[dir=ltr] .hero-media{-webkit-mask-image:linear-gradient(to right,transparen
   <ol>
     <li><strong data-i18n="how1t">בוחרים ושולחים הזמנה</strong><span data-i18n="how1s">בוחרים צבע ומידה, מוסיפים לסל וממלאים כתובת.</span></li>
     <li><strong data-i18n="how2t">מתאמים תשלום</strong><span data-i18n="how2s">אנחנו יוצרים קשר, מאשרים שהפריט במלאי וסוגרים את התשלום.</span></li>
-    <li><strong data-i18n="how3t">מקבלים את החבילה</strong><span data-i18n="how3s">עד הבית או לנקודת איסוף, עד 14 יום.</span></li>
+    <li><strong data-i18n="how3t">מקבלים את החבילה</strong><span data-i18n="how3s">עד הבית או לנקודת איסוף, עד 21 יום.</span></li>
   </ol>
 </section>
 
@@ -1878,7 +1908,7 @@ html[dir=ltr] .hero-media{-webkit-mask-image:linear-gradient(to right,transparen
     <h2 data-i18n="storyTitle">הסיפור שלנו</h2>
     <p data-i18n="storyP1">M&amp;N התחיל כמותג אקססוריז של שלושה חברים עם שאיפות גדולות להביא את הסטייל שלהם לארץ.</p>
     <p class="story-q" data-i18n="storyP2">אתם מחפשים להיות החברים עם הכי הרבה סטייל בחבורה?</p>
-    <p class="story-body" data-i18n="storyP3">הגעתם למקום הנכון!<br>אנחנו בM&amp;N עושים מאמצים להביא סטייל בולט שמרגיש אחרת.<br>אנחנו מחויבים להיות הכי זולים שאפשר, בכל זאת על איכות משלמים.<br>כולם מכירים את הרגע הזה שהם מתלבשים ליציאה ומבינים שמשהו חסר, התכשיטים שלנו, הכובעים שלנו השעונים ושאר הפריטים כאן כדי לגרום ללוק שלכם לבלוט פי כמה.<br>אנחנו בM&amp;N הבנו כמה אקססוריז זה חשוב ותאמינו לנו שזה יביא לכם את כל הבנות, או לפחות מחמאות על המוצרים שלנו מהבנות</p>
+    <p class="story-body" data-i18n="storyP3">הגעתם למקום הנכון!<br>אנחנו בM&amp;N עושים מאמצים להביא סטייל בולט שמרגיש אחרת.<br>אנחנו מחויבים להיות הכי זולים שאפשר, בכל זאת על איכות משלמים.<br>כולם מכירים את הרגע הזה שהם מתלבשים ליציאה ומבינים שמשהו חסר, התכשיטים שלנו, הכובעים שלנו השעונים ושאר הפריטים כאן כדי לגרום ללוק שלכם לבלוט פי כמה.</p>
   </div>
 </section>
 
@@ -2033,7 +2063,7 @@ html[dir=ltr] .hero-media{-webkit-mask-image:linear-gradient(to right,transparen
       <button type="button" id="pdAddBtn" class="btn wide" data-i18n="addCart">הוספה לסל</button>
 
       <div class="pd-meta-note">
-        <span data-i18n="pdNote1">• כל הזמנה מגיעה עד 14 יום</span>
+        <span data-i18n="pdNote1">• כל הזמנה מגיעה עד 21 יום</span>
         <span data-i18n="pdNote2">• החלפה או החזרה עד 14 יום מיום הקבלה (חוק הגנת הצרכן)</span>
       </div>
     </div>
@@ -2349,17 +2379,17 @@ try { ['mn_products_v51', 'mn_streetwear_cart_v4'].forEach(k => { const v = loca
       bar1:'משלוחים לכל הארץ', bar2:'החלפות והחזרות עד 14 יום', bar3:'קולקציית חורף 27',
       navShop:'הקולקציה', navStory:'הסיפור שלנו', navFaq:'שאלות נפוצות', navCancel:'ביטול עסקה',
       cart:'סל',
-      heroTitle:'הקולקציה הכי חמה שלנו נחתה',
+      heroTitle:'הקולקציה הכי <span class="hot">חמה</span> שלנו נחתה',
       heroSub:'תכשיטים, כובעים ושעונים<br>רוצים להיות הכי בולטים בחבורה?',
       heroCta:'לקולקציה', heroStory:'הסיפור שלנו',
-      t1t:'משלוח מהיר לכל הארץ', t1s:'עד 14 יום • מעקב אישי',
+      t1t:'משלוח מהיר לכל הארץ', t1s:'עד 21 יום • מעקב אישי',
       t2t:'החזרה והחלפה עד 14 יום', t2s:'בהתאם לחוק הגנת הצרכן בישראל',
       t3t:'קנייה שקופה ושירות אישי', t3s:'המחיר שמוצג הוא המחיר הסופי • מענה ישיר מהצוות',
       shopTitle:'הקולקציה', sortFeat:'מיון: מומלצים', sortAsc:'מחיר: מהנמוך לגבוה', sortDesc:'מחיר: מהגבוה לנמוך',
       storyTitle:'הסיפור שלנו',
       storyP1:'M&N התחיל כמותג אקססוריז של שלושה חברים עם שאיפות גדולות להביא את הסטייל שלהם לארץ.',
       storyP2:'אתם מחפשים להיות החברים עם הכי הרבה סטייל בחבורה?',
-      storyP3:'הגעתם למקום הנכון!<br>אנחנו בM&N עושים מאמצים להביא סטייל בולט שמרגיש אחרת.<br>אנחנו מחויבים להיות הכי זולים שאפשר, בכל זאת על איכות משלמים.<br>כולם מכירים את הרגע הזה שהם מתלבשים ליציאה ומבינים שמשהו חסר, התכשיטים שלנו, הכובעים שלנו השעונים ושאר הפריטים כאן כדי לגרום ללוק שלכם לבלוט פי כמה.<br>אנחנו בM&N הבנו כמה אקססוריז זה חשוב ותאמינו לנו שזה יביא לכם את כל הבנות, או לפחות מחמאות על המוצרים שלנו מהבנות',
+      storyP3:'הגעתם למקום הנכון!<br>אנחנו בM&N עושים מאמצים להביא סטייל בולט שמרגיש אחרת.<br>אנחנו מחויבים להיות הכי זולים שאפשר, בכל זאת על איכות משלמים.<br>כולם מכירים את הרגע הזה שהם מתלבשים ליציאה ומבינים שמשהו חסר, התכשיטים שלנו, הכובעים שלנו השעונים ושאר הפריטים כאן כדי לגרום ללוק שלכם לבלוט פי כמה.',
       faqTitle:'שאלות נפוצות', faqSub:'כל מה שחשוב לדעת על משלוחים, מידות והחזרות לפני ההזמנה.',
       ftTag:'הבאנו את חו״ל לישראל. תכשיטים, שעונים וכובעים שגורמים לכל לוק לבלוט.',
       ftNav:'ניווט מהיר', ftLegal:'שירות ותקנון', sizeGuide:'מדריך מידות',
@@ -2372,7 +2402,7 @@ try { ['mn_products_v51', 'mn_streetwear_cart_v4'].forEach(k => { const v = loca
       ckText:'האתר משתמש בעוגיות ואחסון מקומי הכרחי לשמירת סל הקניות, שפה והעדפות נגישות.',
       ckAccept:'אישור', ckEssential:'הכרחיות בלבד',
       vatInc:'מחיר סופי', pickSize:'בחירת מידה', addCart:'הוספה לסל',
-      pdNote1:'• כל הזמנה מגיעה עד 14 יום',
+      pdNote1:'• כל הזמנה מגיעה עד 21 יום',
       pdNote2:'• החלפה או החזרה עד 14 יום מיום הקבלה (חוק הגנת הצרכן)',
       cartTitle:'סל הקניות', cartEmpty:'הסל שלך ריק כרגע. בחרו פריט מהקולקציה כדי להתחיל.',
       fFirst:'שם פרטי *', fLast:'שם משפחה *', fPhone:'טלפון *', fEmail:'אימייל *',
@@ -2394,8 +2424,8 @@ try { ['mn_products_v51', 'mn_streetwear_cart_v4'].forEach(k => { const v = loca
       total:'סה״כ לתשלום', remove:'הסרה', sizeLbl:'מידה',
       addedToast:'הפריט נוסף לסל',
       navTrack:'מעקב הזמנה', trackTitle:'מעקב אחרי הזמנה', trackId:'מספר הזמנה', trackEmail:'האימייל שאיתו הזמנת', trackBtn:'בדיקת סטטוס', trackNone:'לא מצאנו הזמנה עם הפרטים האלה.', trackFail:'לא הצלחנו לבדוק כרגע. נסו שוב או כתבו לנו במייל.', trackPkg:'מעקב אחרי החבילה', stNEW:'ההזמנה התקבלה וממתינה לתשלום', stPAID:'התשלום התקבל, ההזמנה בהכנה', stSHIPPED:'ההזמנה נשלחה', stDONE:'ההזמנה הושלמה', stCANCELLED:'ההזמנה בוטלה', sending:'שולח…', orderMailed:'ההזמנה התקבלה! שלחנו אישור למייל שלך.', orderSaved:'ההזמנה התקבלה! שמרו את מספר ההזמנה.', cEmail:'אימייל (לקבלת אישור)', cancelDone:'בקשת הביטול התקבלה. מספר בקשה:',
-      macroTitle:'תסתכלו מקרוב', macroSub:'אנחנו בM&N דואגים לכם לפריטים באיכות הכי גבוהה שיש בלי פשרות.', macroAll:'לכל המוצרים שלנו', macroPrev:'לפריטים הקודמים', macroNext:'לפריטים הבאים',
-      spotBtn:'לפרטים והזמנה', turnTitle:'סובבו אותם', turnHint:'גררו את המוצר כדי לראות אותו מכל צד.', v3Note:'הדמיית תלת־ממד. המראה המדויק מופיע בתמונות המוצר.', v3Open:'סובבו בתלת־ממד', v3Close:'חזרה לתמונות', v3Load:'טוען מודל…', v3Fail:'הדפדפן הזה לא מציג תלת־ממד. אפשר לראות את כל התמונות.', v3Label:'מודל תלת־ממד. גררו או השתמשו בחיצים כדי לסובב:', v3Tag:'תלת־ממד', setsTitle:'שרשרת וצמיד, במחיר של סט', setsApart:'בנפרד', setsView:'לצפייה בסט', howTitle:'איך מזמינים', how1t:'בוחרים ושולחים הזמנה', how1s:'בוחרים צבע ומידה, מוסיפים לסל וממלאים כתובת.', how2t:'מתאמים תשלום', how2s:'אנחנו יוצרים קשר, מאשרים שהפריט במלאי וסוגרים את התשלום.', how3t:'מקבלים את החבילה', how3s:'עד הבית או לנקודת איסוף, עד 14 יום.', askTitle:'שאלה לפני שמזמינים?', askMail:'כתבו לנו במייל',
+      tryBtn:'נסו בעצמכם!', allBtn:'לכל המוצרים', macroTitle:'תסתכלו מקרוב', macroSub:'אנחנו בM&N דואגים לכם לפריטים באיכות הכי גבוהה שיש בלי פשרות.', macroAll:'לכל המוצרים שלנו', macroPrev:'לפריטים הקודמים', macroNext:'לפריטים הבאים',
+      spotBtn:'לפרטים והזמנה', turnTitle:'סובבו אותם', turnHint:'גררו את המוצר כדי לראות אותו מכל צד.', v3Note:'הדמיית תלת־ממד. המראה המדויק מופיע בתמונות המוצר.', v3Open:'סובבו בתלת־ממד', v3Close:'חזרה לתמונות', v3Load:'טוען מודל…', v3Fail:'הדפדפן הזה לא מציג תלת־ממד. אפשר לראות את כל התמונות.', v3Label:'מודל תלת־ממד. גררו או השתמשו בחיצים כדי לסובב:', v3Tag:'תלת־ממד', setsTitle:'שרשרת וצמיד, במחיר של סט', setsApart:'בנפרד', setsView:'לצפייה בסט', howTitle:'איך מזמינים', how1t:'בוחרים ושולחים הזמנה', how1s:'בוחרים צבע ומידה, מוסיפים לסל וממלאים כתובת.', how2t:'מתאמים תשלום', how2s:'אנחנו יוצרים קשר, מאשרים שהפריט במלאי וסוגרים את התשלום.', how3t:'מקבלים את החבילה', how3s:'עד הבית או לנקודת איסוף, עד 21 יום.', askTitle:'שאלה לפני שמזמינים?', askMail:'כתבו לנו במייל',
       picksTitle:'המומלצים שלנו', soldOut:'אזל מהמלאי', errPhone:'מספר הטלפון לא תקין. לדוגמה: 050-1234567', errEmail:'כתובת האימייל לא תקינה.', mailRetry:'לא נפתח? לחצו כאן לשליחה במייל', orderNo:'מספר הזמנה',
       errContact:'נא להזין שם פרטי, שם משפחה, עיר, רחוב, מספר בית, טלפון ואימייל.',
       errAgree:'יש לאשר את התקנון, מדיניות הפרטיות ומדיניות ההחזרות לפני שליחה.',
@@ -2411,17 +2441,17 @@ try { ['mn_products_v51', 'mn_streetwear_cart_v4'].forEach(k => { const v = loca
       bar1:'Nationwide Delivery in Israel', bar2:'14-Day Returns & Exchanges', bar3:'Winter 27 Collection',
       navShop:'Collection', navStory:'Our Story', navFaq:'FAQ', navCancel:'Cancel Order',
       cart:'Bag',
-      heroTitle:'Our hottest collection has landed',
+      heroTitle:'Our <span class="hot">hottest</span> collection has landed',
       heroSub:'Jewelry, caps &amp; watches<br>Ready to stand out in your crew?',
       heroCta:'Shop Collection', heroStory:'Our Story',
-      t1t:'Fast Nationwide Shipping', t1s:'Within 14 days • Personal tracking',
+      t1t:'Fast Nationwide Shipping', t1s:'Within 21 days • Personal tracking',
       t2t:'14-Day Returns & Exchanges', t2s:'Under Israeli Consumer Protection Law',
       t3t:'Transparent Pricing & Support', t3s:'The price shown is the final price • Direct support from our team',
       shopTitle:'Collection', sortFeat:'Sort: Featured', sortAsc:'Price: Low to High', sortDesc:'Price: High to Low',
       storyTitle:'Our Story',
       storyP1:'M&N started as an accessories brand by three friends with big ambitions to bring their style to Israel.',
       storyP2:'Looking to stand out with the sharpest style in your crew?',
-      storyP3:'You came to the right place!<br>At M&N we work hard to bring bold style that feels different.<br>We are committed to keeping prices as fair as possible — even though real quality is always worth it.<br>Everyone knows that moment getting ready to go out and realizing something is missing — our jewelry, caps, watches and other pieces are here to make your look stand out.<br>At M&N we understand how important accessories are, and trust us — they will turn heads, or at least earn plenty of compliments on our pieces.',
+      storyP3:'You came to the right place!<br>At M&N we work hard to bring bold style that feels different.<br>We are committed to keeping prices as fair as possible — even though real quality is always worth it.<br>Everyone knows that moment getting ready to go out and realizing something is missing — our jewelry, caps, watches and other pieces are here to make your look stand out.',
       faqTitle:'FAQ', faqSub:'Everything you need to know about shipping, sizing, and returns.',
       ftTag:'Bringing global style to Israel. Jewelry, watches, and caps that make every look stand out.',
       ftNav:'Quick Links', ftLegal:'Service & Israeli Compliance', sizeGuide:'Size Guide',
@@ -2434,7 +2464,7 @@ try { ['mn_products_v51', 'mn_streetwear_cart_v4'].forEach(k => { const v = loca
       ckText:'This site uses essential local storage and cookies to save your bag, language, and accessibility preferences.',
       ckAccept:'Accept', ckEssential:'Essential only',
       vatInc:'Final price', pickSize:'Select size', addCart:'Add to Bag',
-      pdNote1:'• Every order arrives within 14 days',
+      pdNote1:'• Every order arrives within 21 days',
       pdNote2:'• 14-day return or size exchange (Israeli Consumer Protection Law)',
       cartTitle:'Shopping Bag', cartEmpty:'Your bag is currently empty. Pick a piece from the collection to begin.',
       fFirst:'First name *', fLast:'Last name *', fPhone:'Phone *', fEmail:'Email *',
@@ -2456,8 +2486,8 @@ try { ['mn_products_v51', 'mn_streetwear_cart_v4'].forEach(k => { const v = loca
       total:'Total to pay', remove:'Remove', sizeLbl:'Size',
       addedToast:'Added to bag',
       navTrack:'Track Order', trackTitle:'Track your order', trackId:'Order number', trackEmail:'The email you ordered with', trackBtn:'Check status', trackNone:'We could not find an order with these details.', trackFail:'We could not check right now. Try again or email us.', trackPkg:'Track package', stNEW:'Order received, awaiting payment', stPAID:'Payment received, preparing your order', stSHIPPED:'Order shipped', stDONE:'Order completed', stCANCELLED:'Order cancelled', sending:'Sending…', orderMailed:'Order received! We emailed you a confirmation.', orderSaved:'Order received! Please keep your order number.', cEmail:'Email (for confirmation)', cancelDone:'Cancellation request received. Request number:',
-      macroTitle:'Look closer', macroSub:'At M&N we bring you the highest quality pieces, with no compromises.', macroAll:'See all our products', macroPrev:'Previous items', macroNext:'Next items',
-      spotBtn:'Details and order', turnTitle:'Turn them around', turnHint:'Drag the product to see every side.', v3Note:'3D rendering. The product photos show the exact look.', v3Open:'Turn it in 3D', v3Close:'Back to photos', v3Load:'Loading model…', v3Fail:'This browser cannot show 3D. All the photos are still here.', v3Label:'3D model. Drag or use the arrow keys to turn it:', v3Tag:'3D', setsTitle:'Necklace and bracelet, at a set price', setsApart:'Separately', setsView:'View the set', howTitle:'How to order', how1t:'Choose and send your order', how1s:'Pick a color and size, add to your bag and fill in your address.', how2t:'Arrange payment', how2s:'We contact you, confirm the item is in stock and arrange payment.', how3t:'Get your parcel', how3s:'To your door or a pickup point, within 14 days.', askTitle:'A question before you order?', askMail:'Email us',
+      tryBtn:'Try them yourself!', allBtn:'All products', macroTitle:'Look closer', macroSub:'At M&N we bring you the highest quality pieces, with no compromises.', macroAll:'See all our products', macroPrev:'Previous items', macroNext:'Next items',
+      spotBtn:'Details and order', turnTitle:'Turn them around', turnHint:'Drag the product to see every side.', v3Note:'3D rendering. The product photos show the exact look.', v3Open:'Turn it in 3D', v3Close:'Back to photos', v3Load:'Loading model…', v3Fail:'This browser cannot show 3D. All the photos are still here.', v3Label:'3D model. Drag or use the arrow keys to turn it:', v3Tag:'3D', setsTitle:'Necklace and bracelet, at a set price', setsApart:'Separately', setsView:'View the set', howTitle:'How to order', how1t:'Choose and send your order', how1s:'Pick a color and size, add to your bag and fill in your address.', how2t:'Arrange payment', how2s:'We contact you, confirm the item is in stock and arrange payment.', how3t:'Get your parcel', how3s:'To your door or a pickup point, within 21 days.', askTitle:'A question before you order?', askMail:'Email us',
       picksTitle:'Our Picks', soldOut:'Sold Out', errPhone:'That phone number looks invalid. Example: 050-1234567', errEmail:'That email address looks invalid.', mailRetry:"Didn't open? Tap here to send by email", orderNo:'Order number',
       errContact:'Please enter first name, last name, city, street, house number, phone and email.',
       errAgree:'Please accept the Terms, Privacy Policy, and Returns Policy first.',
@@ -2483,13 +2513,13 @@ try { ['mn_products_v51', 'mn_streetwear_cart_v4'].forEach(k => { const v = loca
 
   const FAQS = {
     he: [
-      { q:'תוך כמה זמן מגיעה הזמנה?', a:'כל הזמנה מגיעה עד 14 יום, עם שליח עד הבית או לנקודת איסוף קרובה ונעדכן אתכם אישית בכל שלב.' },
+      { q:'תוך כמה זמן מגיעה הזמנה?', a:'כל הזמנה מגיעה עד 21 יום, עם שליח עד הבית או לנקודת איסוף קרובה ונעדכן אתכם אישית בכל שלב.' },
       { q:'איך מחליפים מידה או מחזירים פריט?', a:'בהתאם לחוק הגנת הצרכן בישראל, ניתן לבטל עסקה או להחליף מידה תוך 14 יום מיום קבלת הפריט. הפריט צריך לחזור בלי סימני שימוש. אם הוא הגיע פגום, מקבלים החזר מלא. לחצו על כפתור "ביטול עסקה" בתפריט או בתחתית האתר.' },
       { q:'איך יודעים איזו מידה לבחור?', a:'בכל דף מוצר מופיע "מדריך מידות" ייעודי לשעונים (קוטר לוח), כובעים (היקף ראש ודגמים סגורים מאחורה) ותכשיטים (אורך שרשראות וצמידים).' },
       { q:'איך משלמים על ההזמנה?', a:'סליקת האשראי, ביט ופייבוקס באתר נמצאות בשלבי חיבור סופיים. כרגע ניתן לבצע הזמנה מהירה דרך הסל ולקבל תיאום אישי ומהיר ישירות מצוות M&N.' }
     ],
     en: [
-      { q:'How long does an order take to arrive?', a:'Every order arrives within 14 days, via doorstep courier or nearby pickup point with personal tracking updates.' },
+      { q:'How long does an order take to arrive?', a:'Every order arrives within 21 days, via doorstep courier or nearby pickup point with personal tracking updates.' },
       { q:'How do returns and size exchanges work?', a:'Under Israeli Consumer Protection Law, you may cancel or exchange within 14 days of receiving the item, unworn. If it arrived faulty, you get a full refund. Use the "Cancel Order" button in the header or footer.' },
       { q:'How do I pick my size?', a:'Every product modal includes a dedicated Size Guide for watches (case diameter), caps (head circumference & closed-back sizing), and jewelry (chain & bracelet lengths).' },
       { q:'How do I pay for my order?', a:'Online credit card, Bit, and PayBox checkout are launching soon. Meanwhile, submit your bag for fast personal confirmation directly with the M&N team.' }
@@ -2549,7 +2579,7 @@ try { ['mn_products_v51', 'mn_streetwear_cart_v4'].forEach(k => { const v = loca
       he: { title: 'מדיניות משלוחים', html: `<h4>אזורי חלוקה וזמני אספקה</h4>
         <ul>
           <li>שולחים לכל הארץ, עד הבית או לנקודת איסוף.</li>
-          <li>זמן האספקה הוא עד 14 יום מאישור ההזמנה והתשלום.</li>
+          <li>זמן האספקה הוא עד 21 יום מאישור ההזמנה והתשלום.</li>
           <li>חלק מהמשלוחים יוצאים ישירות מספקים בחו״ל.</li>
           <li>כשהחבילה יוצאת לדרך שולחים לכם עדכון.</li>
           <li>אם המשלוח מתעכב, אפשר לבטל ולקבל החזר מלא.</li>
@@ -2557,7 +2587,7 @@ try { ['mn_products_v51', 'mn_streetwear_cart_v4'].forEach(k => { const v = loca
       en: { title: 'Shipping Policy', html: `<h4>Delivery Areas & Timelines</h4>
         <ul>
           <li>We ship across Israel, to your door or to a pickup point.</li>
-          <li>Delivery takes up to 14 days from order and payment confirmation.</li>
+          <li>Delivery takes up to 21 days from order and payment confirmation.</li>
           <li>Some parcels ship directly from suppliers abroad.</li>
           <li>We update you when your parcel ships.</li>
           <li>If delivery is late, you may cancel for a full refund.</li>
@@ -2809,8 +2839,8 @@ try { ['mn_products_v51', 'mn_streetwear_cart_v4'].forEach(k => { const v = loca
         <span class="ph">
           <img loading="lazy" decoding="async" src="${escHtml(p.img)}"${srcset(p.img, '(max-width:760px) 62vw, 33vw')} alt="${escHtml(pName(p))}">
           <span class="badge${p.recommended ? ' badge-rec' : ''}">${p.inStock === false ? t('soldOut') : escHtml(pBadge(p))}</span>
+          ${v3Has(p.id) ? `<span class="v3-tag">${t('v3Tag')}</span>` : ''}
         </span>
-        ${v3Has(p.id) ? `<span class="v3-tag">${t('v3Tag')}</span>` : ''}
         <span class="card-body">
           <span class="card-title">${escHtml(pName(p))}</span>
           <span class="card-sub">${escHtml(pColor(p))}</span>
@@ -2823,8 +2853,16 @@ try { ['mn_products_v51', 'mn_streetwear_cart_v4'].forEach(k => { const v = loca
     `;
 
   function renderPicks() {
-    $('picksRow').innerHTML = PRODUCTS.filter(p => p.recommended && p.inStock !== false).slice(0, 6).map(cardHtml).join('');
+    $('picksRow').innerHTML = PRODUCTS.filter(p => p.recommended && p.inStock !== false).slice(0, 6).map(cardHtml).join('') + `<a class="picks-end" href="#cat=all" data-all>${lang === 'en' ? 'Go to the collection' : 'מעבר לקולקציה'}</a>`;
+    $('picksPrev').setAttribute('aria-label', t('macroPrev'));
+    $('picksNext').setAttribute('aria-label', t('macroNext'));
   }
+  const picksGo = d => {
+    const row = $('picksRow'), w = row.firstElementChild ? row.firstElementChild.offsetWidth + 16 : 300;
+    row.scrollBy({ left: d * w * (document.documentElement.dir === 'rtl' ? -1 : 1), behavior: calm() ? 'auto' : 'smooth' });
+  };
+  $('picksPrev').addEventListener('click', () => picksGo(-1));
+  $('picksNext').addEventListener('click', () => picksGo(1));
   $('picksRow').addEventListener('click', e => {
     const card = e.target.closest('[data-pid]');
     if (card) openFrom(card, card.dataset.pid, 0);
@@ -2878,10 +2916,11 @@ try { ['mn_products_v51', 'mn_streetwear_cart_v4'].forEach(k => { const v = loca
   function renderTurn() {
     const L = turnList(); $('turn').classList.toggle('none', !L.length); if (!L.length) return;
     turnI = Math.min(turnI, L.length - 1); const p = PRODUCTS.find(x => x.id === L[turnI][0]);
+    $('turnName').textContent = pName(p).split(' ').slice(0, 2).join(' ');
     $('turnPrice').textContent = `₪${fmtPrice(p.price)}`;
     if (v3Home) v3Home.label(t('v3Label') + ' ' + pName(p));
   }
-  $('turnBtn').addEventListener('click', () => { const x = turnList()[turnI]; openProduct(x[0], x[1]); v3On(); });
+  $('turnItem').addEventListener('click', () => { const x = turnList()[turnI]; openProduct(x[0], x[1]); v3On(); });
   new IntersectionObserver((en, ob) => {
     if (!en.some(x => x.isIntersecting)) return; ob.disconnect();
     v3Load().then(L => { const x = turnList()[turnI]; if (!x) return; v3Home = L.mount($('turnStage'), x[0], x[1], { pageScroll: true, label: t('v3Label') }); if (!v3Home) throw 0; renderTurn(); }).catch(() => $('turn').classList.add('none'));
@@ -2899,7 +2938,7 @@ try { ['mn_products_v51', 'mn_streetwear_cart_v4'].forEach(k => { const v = loca
       const img = c && (c[view + 'Img'] || c.closeupImg || c.sideImg);
       if (!img) return '';
       return `<button type="button" class="macro-item" data-pid="${escHtml(p.id)}" data-ci="${p.colors.indexOf(c)}" data-view="${view}"><span class="macro-ph"><img loading="lazy" decoding="async" src="${escHtml(img)}"${srcset(img, '(max-width:760px) 82vw, 44vw')} alt=""></span><span class="macro-cap"><span>${escHtml(pName(p))}</span><span>₪${fmtPrice(p.price)}</span></span></button>`;
-    }).join('') + `<a class="macro-end" href="#shop">${t('macroAll')}</a>`;
+    }).join('') + `<a class="macro-end" href="#cat=all" data-all>${t('macroAll')}</a>`;
   }
   $('macroRow').addEventListener('click', e => {
     const b = e.target.closest('[data-pid]');
@@ -3588,7 +3627,7 @@ function renderGrid() {
   // Automated FAQ Support Bot (M&N תמיכה)
   const BOT_QA = {
     he: [
-      { id:'ship', q:'תוך כמה זמן מגיעה הזמנה?', a:'כל הזמנה מגיעה עד 14 יום עם שליח עד הבית או לנקודת איסוף קרובה, כולל עדכון אישי.', kw:['משלוח','מגיע','זמן','ימים','כמה זמן','הזמנה','שליח','אספקה','ship','delivery'] },
+      { id:'ship', q:'תוך כמה זמן מגיעה הזמנה?', a:'כל הזמנה מגיעה עד 21 יום עם שליח עד הבית או לנקודת איסוף קרובה, כולל עדכון אישי.', kw:['משלוח','מגיע','זמן','ימים','כמה זמן','הזמנה','שליח','אספקה','ship','delivery'] },
       { id:'ret', q:'החזרות והחלפת מידה?', a:'בהתאם לחוק הגנת הצרכן בישראל ניתן להחליף מידה או להחזיר פריט עד 14 יום מיום הקבלה (ללא סימני שימוש). אפשר ללחוץ על "ביטול עסקה" בתפריט או בתחתית האתר.', kw:['החזר','החזרה','החזרות','החלפ','החלפה','ביטול','מבטל','return','refund','cancel'] },
       { id:'size', q:'איזו מידה לבחור?', a:'לכל קטגוריה (שעונים, כובעים ותכשיטים) יש מדריך מידות ייעודי בכל דף מוצר ובתחתית האתר.', kw:['מידה','מידות','גודל','רחב','צמוד','גדול','קטן','size','fit'] },
       { id:'pay', q:'איך משלמים?', a:'תשלום מקוון בביט, פייבוקס ואשראי עולה בקרוב. בינתיים מוסיפים פריטים לסל, שולחים הזמנה ואנחנו מתאמים איתכם אישית ומהר.', kw:['תשלום','משלמים','לשלם','אשראי','ביט','פייבוקס','כסף','מחיר','pay','bit'] },
@@ -3596,7 +3635,7 @@ function renderGrid() {
       { id:'area', q:'לאן אתם שולחים?', a:'אנחנו שולחים לכל רחבי הארץ — צפון, מרכז ודרום — עד הבית או לנקודת איסוף לבחירתכם.', kw:['לאן','אזור','עיר','ישראל','ארץ','צפון','דרום','מרכז','where','israel'] }
     ],
     en: [
-      { id:'ship', q:'How long does delivery take?', a:'Every order arrives within 14 days, via doorstep courier or a nearby pickup point with personal tracking.', kw:['ship','delivery','time','days','long','arrive','order'] },
+      { id:'ship', q:'How long does delivery take?', a:'Every order arrives within 21 days, via doorstep courier or a nearby pickup point with personal tracking.', kw:['ship','delivery','time','days','long','arrive','order'] },
       { id:'ret', q:'Returns & size exchanges?', a:'Under Israeli Consumer Protection Law, you may cancel or exchange within 14 days of receiving your item (unworn). Use the "Cancel Order" button in the header or footer.', kw:['return','exchange','refund','cancel'] },
       { id:'size', q:'Which size should I pick?', a:'Each category (watches, caps, and jewelry) has its own Size Guide inside every product modal and in the footer.', kw:['size','fit','sizing','baggy','oversized'] },
       { id:'pay', q:'How do I pay?', a:'Online Bit, PayBox, and credit card checkout are coming soon. For now, submit your bag and our team confirms with you personally.', kw:['pay','payment','card','bit','paybox','price'] },
@@ -3819,7 +3858,8 @@ function renderGrid() {
     hats:    { he:'כובעים', en:'Hats' },
     watches: { he:'שעונים', en:'Watches' },
     jewelry: { he:'תכשיטים', en:'Jewelry' },
-    deals:   { he:'מבצעים וסטים', en:'Deals & Sets' }
+    deals:   { he:'מבצעים וסטים', en:'Deals & Sets' },
+    all:     { he:'כל המוצרים', en:'All Products' }
   };
 
   let curHub = null;
@@ -3886,6 +3926,25 @@ function renderGrid() {
   const shopH2 = shopHead ? shopHead.querySelector('h2') : null;
   const origShopTitle = shopH2 ? shopH2.textContent : 'הקולקציה';
 
+  const nav = document.getElementById('catNav');
+  if(shopHead) shopHead.parentNode.insertBefore(nav, shopHead);
+  function renderNav(isEn){
+    nav.setAttribute('aria-label', isEn ? 'Categories' : 'קטגוריות');
+    nav.innerHTML = [['all','הכול','All'],['watches','שעונים','Watches'],['jewelry','תכשיטים','Jewelry'],['hats','כובעים','Hats'],['deals','מבצעים','Deals']].map(x =>
+      '<button type="button" data-nav="' + x[0] + '" aria-pressed="' + (curHub === x[0]) + '">' + (isEn ? x[2] : x[1]) + '</button>').join('');
+  }
+  nav.addEventListener('click', e => {
+    const b = e.target.closest('[data-nav]');
+    if(!b) return;
+    openHubCategory(b.dataset.nav, true);
+    nav.querySelector('[data-nav="' + b.dataset.nav + '"]').focus({ preventScroll: true });
+  });
+  document.addEventListener('click', e => {
+    if(!e.target.closest('[data-all]')) return;
+    e.preventDefault();
+    openHubCategory('all', true);
+  });
+
   const picks = document.getElementById('picks');
   function applyHubLang(){
     const isEn = document.documentElement.lang === 'en';
@@ -3901,6 +3960,7 @@ function renderGrid() {
   function applyFilter(){
     if(picks) picks.classList.toggle('cat-hidden', !!curHub);
     document.querySelectorAll('.home-only').forEach(x => x.classList.toggle('cat-hidden', !!curHub));
+    nav.classList.toggle('cat-hidden', !curHub);
     if(!curHub){
       hub.classList.remove('cat-hidden');
       bar.classList.add('cat-hidden');
@@ -3933,6 +3993,7 @@ function renderGrid() {
     const isEn = document.documentElement.lang === 'en';
     const lbl = LABELS[curHub] ? (isEn ? LABELS[curHub].en : LABELS[curHub].he) : curHub;
     if(shopH2) shopH2.textContent = lbl;
+    renderNav(isEn);
     backBtn.textContent = isEn ? '← Back to Collections' : '→ חזרה לקולקציות';
 
     const countLbl = document.getElementById('itemCount');
@@ -3984,7 +4045,7 @@ function renderGrid() {
 
   // Browser back button support
   window.addEventListener('popstate', () => {
-    const m = location.hash.match(/^#cat=(hats|watches|jewelry|deals)$/);
+    const m = location.hash.match(/^#cat=(all|hats|watches|jewelry|deals)$/);
     curHub = m ? m[1] : null;
     curSub = 'all';
     applyFilter();
@@ -4005,7 +4066,7 @@ function renderGrid() {
   // Initial state
   applyHubLang();
   setTimeout(() => {
-    const m = location.hash.match(/^#cat=(hats|watches|jewelry|deals)$/);
+    const m = location.hash.match(/^#cat=(all|hats|watches|jewelry|deals)$/);
     if(m) curHub = m[1];
     applyFilter();
   }, 60);
